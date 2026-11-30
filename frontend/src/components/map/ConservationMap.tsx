@@ -19,24 +19,24 @@ type LayerMode = "scatter" | "heatmap" | "anomalies";
 const DARK_RASTER_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
-    "carto-dark": {
+    "esri-dark-gray": {
       type: "raster",
       tiles: [
-        "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
-      attribution: "© OpenStreetMap © CARTO",
+      maxzoom: 16,
+      attribution: "© Esri, HERE, Garmin, OpenStreetMap contributors",
     },
   },
   layers: [
     {
-      id: "carto-dark-base",
+      id: "esri-dark-gray-base",
       type: "raster",
-      source: "carto-dark",
+      source: "esri-dark-gray",
       paint: {
-        "raster-saturation": -0.35,
-        "raster-brightness-max": 0.88,
+        "raster-saturation": -0.25,
+        "raster-brightness-max": 0.92,
       },
     },
   ],

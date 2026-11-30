@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Database, Globe2, SlidersHorizontal } from "lucide-react";
 import React from "react";
 import { BioClusterLogo } from "@/components/BioClusterLogo";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { fetchDatasets } from "@/lib/api-client";
 
 const BIOME_SHOWCASE = [
@@ -108,7 +109,7 @@ export default function LandingPage() {
 
           <Link
             href="/dashboard"
-            className="h-9 inline-flex items-center gap-2 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(234,140,66,0.55)] hover:ring-2 hover:ring-[#E9E9D7]/25 active:translate-y-0 active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform,box-shadow] duration-150 ease-out"
+            className="h-9 inline-flex items-center gap-2 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9E9D7]/40 active:translate-y-0 active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#161513]" />
             <span>Launch console</span>
@@ -142,7 +143,7 @@ export default function LandingPage() {
               Map wildlife habitats by conservation risk
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-[19px] text-[#E9E9D7]/85 max-w-[34rem] leading-[1.6]">
+            <p className="text-base sm:text-lg text-[#E9E9D7]/85 max-w-xl leading-relaxed">
               Segmenting georeferenced GBIF observations across population density, sighting
               frequency, and IUCN threat levels using K-Means clustering and DuckDB
             </p>
@@ -150,14 +151,14 @@ export default function LandingPage() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#biome-segments"
-                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform] duration-150"
+                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <span>Explore clusters</span>
                 <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
               </a>
               <Link
                 href="/studio"
-                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#262421]/90 hover:bg-[#302d29] border border-[#E9E9D7]/[0.14] active:scale-[0.98] text-[#E9E9D7] font-medium text-sm transition-[background-color,transform] duration-150"
+                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#262421]/90 hover:bg-[#302d29] border border-[#E9E9D7]/[0.14] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] text-[#E9E9D7] font-medium text-sm transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
               >
                 <SlidersHorizontal className="w-4 h-4 text-[#B5B2A6]" strokeWidth={1.5} />
                 <span>Open k-sweep studio</span>
@@ -170,74 +171,79 @@ export default function LandingPage() {
       {/* 2. Satin Linen (#E9E9D7) Full-Page Biome Showcase */}
       <section
         id="biome-segments"
-        className="min-h-[100dvh] w-full bg-[#E9E9D7] text-[#161513] py-24 px-6 lg:px-8 flex items-center"
+        className="min-h-[100dvh] w-full bg-[#E9E9D7] text-[#161513] py-24 px-6 lg:px-8 flex items-center scroll-mt-16"
       >
         <div className="max-w-7xl w-full mx-auto space-y-12">
-          <div className="space-y-3 max-w-3xl">
-            <div className="font-mono-telemetry text-xs tracking-wide text-[#6C6139]">
-              01 / Ecological segmentation
+          <ScrollReveal>
+            <div className="space-y-3 max-w-3xl">
+              <div className="font-mono-telemetry text-xs text-[#6C6139]">
+                01 / Ecological segmentation
+              </div>
+              <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
+                Tropical biome segments and species telemetry
+              </h2>
+              <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
+                K-Means centroid assignments across four flagship rainforest indicator species,
+                comparing regional density against habitat fragmentation
+              </p>
             </div>
-            <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
-              Tropical biome segments and species telemetry
-            </h2>
-            <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
-              K-Means centroid assignments across four flagship rainforest indicator species,
-              comparing regional density against habitat fragmentation.
-            </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {BIOME_SHOWCASE.map((card) => (
-              <Link
-                key={card.species}
-                href="/dashboard"
-                className="group bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/65 shadow-[0_6px_18px_rgba(22,21,19,0.1)] hover:shadow-[0_24px_48px_-12px_rgba(22,21,19,0.42)] hover:-translate-y-2 transition-[transform,box-shadow,border-color] duration-200 ease-out flex flex-col"
-              >
-                <div className="relative h-56 w-full overflow-hidden">
-                  <img
-                    src={card.img}
-                    alt={card.species}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18] via-transparent to-transparent" />
-                  <span
-                    className={`absolute top-3.5 left-3.5 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono-telemetry font-medium ${card.badgeStyle}`}
-                  >
-                    {card.clusterTag}
-                  </span>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                  <div>
-                    <div className="font-mono-telemetry text-xs text-[#8A847A]">
-                      {card.clusterLabel}
-                    </div>
-                    <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1.5 leading-snug">
-                      {card.species}
-                    </h3>
-                    <div className="text-xs text-[#B5B2A6] mt-1">{card.scientific}</div>
+            {BIOME_SHOWCASE.map((card, index) => (
+              <ScrollReveal key={card.species} delayMs={index * 90} className="flex">
+                <Link
+                  href="/dashboard"
+                  className="group w-full bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/65 shadow-[0_6px_18px_rgba(22,21,19,0.1)] hover:shadow-[0_20px_40px_-12px_rgba(22,21,19,0.34)] hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
+                >
+                  <div className="relative h-56 w-full overflow-hidden">
+                    <img
+                      src={card.img}
+                      alt={card.species}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18] via-transparent to-transparent" />
+                    <span
+                      className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono-telemetry font-medium ${card.badgeStyle}`}
+                    >
+                      {card.clusterTag}
+                    </span>
                   </div>
 
-                  <div className="space-y-2.5 pt-4 border-t border-[#E9E9D7]/[0.08]">
-                    <div className="flex items-baseline justify-between gap-3 text-xs">
-                      <span className="text-[#8A847A] shrink-0">Biome</span>
-                      <span className="text-[#E9E9D7] text-right leading-snug">{card.habitat}</span>
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                    <div>
+                      <div className="font-mono-telemetry text-xs text-[#8A847A]">
+                        {card.clusterLabel}
+                      </div>
+                      <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1.5 leading-snug">
+                        {card.species}
+                      </h3>
+                      <div className="text-xs text-[#B5B2A6] mt-1">{card.scientific}</div>
                     </div>
-                    <div className="flex items-baseline justify-between gap-3 text-xs">
-                      <span className="text-[#8A847A] shrink-0">Threat index</span>
-                      <span className="font-mono-telemetry text-[#EA8C42] text-right">
-                        {card.threatLabel}
-                      </span>
-                    </div>
-                    <div className="w-full h-1.5 bg-[#262421] rounded-sm overflow-hidden">
-                      <div
-                        className={`h-full rounded-sm ${card.barColor}`}
-                        style={{ width: `${card.threatPct}%` }}
-                      />
+
+                    <div className="space-y-2.5 pt-4 border-t border-[#E9E9D7]/[0.08]">
+                      <div className="flex items-baseline justify-between gap-3 text-xs">
+                        <span className="text-[#8A847A] shrink-0">Biome</span>
+                        <span className="text-[#E9E9D7] text-right leading-snug">
+                          {card.habitat}
+                        </span>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3 text-xs">
+                        <span className="text-[#8A847A] shrink-0">Threat index</span>
+                        <span className="font-mono-telemetry text-[#EA8C42] text-right">
+                          {card.threatLabel}
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 bg-[#262421] rounded-sm overflow-hidden">
+                        <div
+                          className={`h-full rounded-sm ${card.barColor}`}
+                          style={{ width: `${card.threatPct}%` }}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -246,92 +252,102 @@ export default function LandingPage() {
       {/* 3. Analytical Pipeline */}
       <section className="w-full bg-[#161513] py-12 px-6 lg:px-8 border-t border-[#E9E9D7]/[0.08]">
         <div className="max-w-7xl mx-auto space-y-7">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="font-mono-telemetry text-[11px] tracking-wide text-[#EA8C42]">
-                02 / Analytical workflow
+          <ScrollReveal>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="font-mono-telemetry text-xs text-[#EA8C42]">
+                  02 / Analytical workflow
+                </div>
+                <h2 className="font-headline font-semibold text-2xl text-[#E9E9D7] tracking-[-0.02em] leading-[1.15]">
+                  Deterministic clustering pipeline
+                </h2>
+                <p className="text-xs sm:text-sm text-[#B5B2A6] leading-relaxed">
+                  Columnar Apache Parquet lakehouse paired with Scikit-learn K-Means and WebGL
+                  spatial filtering
+                </p>
               </div>
-              <h2 className="font-headline font-semibold text-2xl text-[#E9E9D7] tracking-[-0.02em] leading-[1.15]">
-                Deterministic clustering pipeline
-              </h2>
-              <p className="text-xs sm:text-sm text-[#B5B2A6] leading-relaxed">
-                Columnar Apache Parquet lakehouse paired with Scikit-learn K-Means and WebGL spatial
-                filtering.
-              </p>
+              <div className="flex items-center gap-3 shrink-0">
+                <Link
+                  href="/dashboard"
+                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
+                >
+                  <span>Overview dashboard</span>
+                  <ArrowRight className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+                </Link>
+                <Link
+                  href="/studio"
+                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] text-xs font-medium text-[#161513] transition-colors duration-150"
+                >
+                  <span>Clustering studio</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              </div>
             </div>
-            <div className="flex items-center gap-2.5 shrink-0">
-              <Link
-                href="/dashboard"
-                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
-              >
-                <span>Overview dashboard</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#8A847A]" strokeWidth={1.5} />
-              </Link>
-              <Link
-                href="/studio"
-                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] text-xs font-medium text-[#161513] transition-colors duration-150"
-              >
-                <span>Clustering studio</span>
-                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </Link>
-            </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
-              <div className="flex items-center justify-between">
-                <Database className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 01</span>
+            <ScrollReveal delayMs={0} className="flex">
+              <div className="w-full rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-1 hover:border-[#EA8C42]/50 hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.65)] transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <div className="flex items-center justify-between">
+                  <Database className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+                  <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 01</span>
+                </div>
+                <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
+                  Polars and DuckDB lakehouse
+                </h3>
+                <p className="text-xs text-[#B5B2A6] leading-snug">
+                  Open GBIF ingestion and Pandera validation written to ZSTD Parquet for sub-second
+                  aggregations
+                </p>
               </div>
-              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
-                Polars and DuckDB lakehouse
-              </h3>
-              <p className="text-xs text-[#B5B2A6] leading-snug">
-                Open GBIF ingestion and Pandera validation written to ZSTD Parquet for sub-second
-                aggregations.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
-              <div className="flex items-center justify-between">
-                <SlidersHorizontal className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 02</span>
+            <ScrollReveal delayMs={90} className="flex">
+              <div className="w-full rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-1 hover:border-[#EA8C42]/50 hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.65)] transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <div className="flex items-center justify-between">
+                  <SlidersHorizontal className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+                  <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 02</span>
+                </div>
+                <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
+                  Scikit-learn k-sweep and KneeLocator
+                </h3>
+                <p className="text-xs text-[#B5B2A6] leading-snug">
+                  Streamed Elbow inertia, Silhouette, Calinski-Harabasz, and Davies-Bouldin curves
+                  across k=2..12
+                </p>
               </div>
-              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
-                Scikit-learn k-sweep and KneeLocator
-              </h3>
-              <p className="text-xs text-[#B5B2A6] leading-snug">
-                Streamed Elbow inertia, Silhouette, Calinski-Harabasz, and Davies-Bouldin curves
-                across k=2..12.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
-              <div className="flex items-center justify-between">
-                <Globe2 className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 03</span>
+            <ScrollReveal delayMs={180} className="flex">
+              <div className="w-full rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-1 hover:border-[#EA8C42]/50 hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.65)] transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <div className="flex items-center justify-between">
+                  <Globe2 className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+                  <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 03</span>
+                </div>
+                <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
+                  WebGL map and UMAP explorer
+                </h3>
+                <p className="text-xs text-[#B5B2A6] leading-snug">
+                  Cross-filtered cluster hotspots, 2D manifold projections, radar centroids, and p95
+                  outlier alerts
+                </p>
               </div>
-              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
-                WebGL map and UMAP explorer
-              </h3>
-              <p className="text-xs text-[#B5B2A6] leading-snug">
-                Cross-filtered cluster hotspots, 2D manifold projections, radar centroids, and p95
-                outlier alerts.
-              </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-5 px-6 lg:px-8 text-xs text-[#8A847A]">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <span>
-            BioCluster Ecological Telemetry Platform · Spatial K-Means &amp; Outlier Analytics
-          </span>
-          <span className="font-mono-telemetry text-[#B5B2A6]">
-            Polars · DuckDB · ZSTD Parquet · Scikit-learn · UMAP · MapLibre GL
-          </span>
-        </div>
+        <ScrollReveal delayMs={40}>
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <span>
+              BioCluster Ecological Telemetry Platform · Spatial K-Means &amp; Outlier Analytics
+            </span>
+            <span className="font-mono-telemetry text-[#B5B2A6]">
+              Polars · DuckDB · ZSTD Parquet · Scikit-learn · UMAP · MapLibre GL
+            </span>
+          </div>
+        </ScrollReveal>
       </footer>
     </div>
   );
