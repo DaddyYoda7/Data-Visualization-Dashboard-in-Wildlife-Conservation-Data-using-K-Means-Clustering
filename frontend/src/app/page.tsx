@@ -122,47 +122,48 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* 1. Scene Hero */}
-      <section className="relative min-h-[620px] w-full overflow-hidden flex items-center pt-16">
+      {/* 1. Full-Viewport Scene Hero */}
+      <section className="relative min-h-[100dvh] w-full overflow-hidden flex items-center pt-20 pb-20">
         <img
           src="/images/hero-dart-frog.png"
           alt="Strawberry poison dart frog clinging to rainforest bamboo bark"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[68%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#161513]/70 via-[#161513]/50 to-[#161513]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#161513]/75 via-[#161513]/35 to-[#161513]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#161513]/85 via-[#161513]/45 to-transparent" />
 
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-6 py-24">
-          <div className="max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-mono-telemetry text-[#A3BD7A]">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-8">
+          <div className="max-w-xl space-y-6">
+            <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono-telemetry text-[#A3BD7A]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A3BD7A]" />
               <span>
                 GBIF field telemetry ·{" "}
                 {latestDs
                   ? `${latestDs.row_count.toLocaleString()} observations`
-                  : "20 conservation species"}
+                  : "30 conservation species"}
               </span>
             </div>
 
-            <h1 className="font-headline font-semibold text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-[-0.02em] text-[#E9E9D7]">
+            <h1 className="font-headline font-medium text-4xl sm:text-5xl lg:text-[64px] leading-[1.04] tracking-[-0.025em] text-[#E9E9D7]">
               Map wildlife habitats by conservation risk
             </h1>
 
-            <p className="text-base sm:text-lg text-[#E9E9D7]/85 max-w-[36rem] leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-[19px] text-[#E9E9D7]/85 max-w-[34rem] leading-[1.6]">
               Segmenting georeferenced GBIF observations across population density, sighting
               frequency, and IUCN threat levels using K-Means clustering and DuckDB
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="#biome-segments"
-                className="h-11 inline-flex items-center gap-2 px-5 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform] duration-150"
+                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform] duration-150"
               >
                 <span>Explore clusters</span>
                 <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
               </a>
               <Link
                 href="/studio"
-                className="h-11 inline-flex items-center gap-2 px-5 rounded-lg bg-[#262421]/90 hover:bg-[#302d29] border border-[#E9E9D7]/[0.14] active:scale-[0.98] text-[#E9E9D7] font-medium text-sm transition-[background-color,transform] duration-150"
+                className="h-12 inline-flex items-center gap-2 px-6 rounded-lg bg-[#262421]/90 hover:bg-[#302d29] border border-[#E9E9D7]/[0.14] active:scale-[0.98] text-[#E9E9D7] font-medium text-sm transition-[background-color,transform] duration-150"
               >
                 <SlidersHorizontal className="w-4 h-4 text-[#B5B2A6]" strokeWidth={1.5} />
                 <span>Open k-sweep studio</span>
