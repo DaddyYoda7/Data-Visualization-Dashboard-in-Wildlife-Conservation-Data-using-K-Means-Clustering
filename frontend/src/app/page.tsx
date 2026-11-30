@@ -244,77 +244,77 @@ export default function LandingPage() {
       </section>
 
       {/* 3. Analytical Pipeline */}
-      <section className="w-full bg-[#161513] py-24 px-6 lg:px-8 border-t border-[#E9E9D7]/[0.08]">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2.5 max-w-2xl">
-              <div className="font-mono-telemetry text-xs tracking-wide text-[#EA8C42]">
+      <section className="w-full bg-[#161513] py-12 px-6 lg:px-8 border-t border-[#E9E9D7]/[0.08]">
+        <div className="max-w-7xl mx-auto space-y-7">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="font-mono-telemetry text-[11px] tracking-wide text-[#EA8C42]">
                 02 / Analytical workflow
               </div>
-              <h2 className="font-headline font-semibold text-3xl text-[#E9E9D7] tracking-[-0.02em] leading-[1.15]">
+              <h2 className="font-headline font-semibold text-2xl text-[#E9E9D7] tracking-[-0.02em] leading-[1.15]">
                 Deterministic clustering pipeline
               </h2>
-              <p className="text-sm sm:text-base text-[#B5B2A6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B5B2A6] leading-relaxed">
                 Columnar Apache Parquet lakehouse paired with Scikit-learn K-Means and WebGL spatial
                 filtering.
               </p>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/dashboard"
-                className="h-10 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
+                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
               >
                 <span>Overview dashboard</span>
-                <ArrowRight className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+                <ArrowRight className="w-3.5 h-3.5 text-[#8A847A]" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/studio"
-                className="h-10 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] text-xs font-medium text-[#161513] transition-colors duration-150"
+                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] text-xs font-medium text-[#161513] transition-colors duration-150"
               >
                 <span>Clustering studio</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <Database className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 01</span>
+                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 01</span>
               </div>
-              <h3 className="font-headline font-medium text-base text-[#E9E9D7]">
+              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
                 Polars and DuckDB lakehouse
               </h3>
-              <p className="text-xs text-[#B5B2A6] leading-relaxed">
+              <p className="text-xs text-[#B5B2A6] leading-snug">
                 Open GBIF ingestion and Pandera validation written to ZSTD Parquet for sub-second
                 aggregations.
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <SlidersHorizontal className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 02</span>
+                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 02</span>
               </div>
-              <h3 className="font-headline font-medium text-base text-[#E9E9D7]">
+              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
                 Scikit-learn k-sweep and KneeLocator
               </h3>
-              <p className="text-xs text-[#B5B2A6] leading-relaxed">
+              <p className="text-xs text-[#B5B2A6] leading-snug">
                 Streamed Elbow inertia, Silhouette, Calinski-Harabasz, and Davies-Bouldin curves
                 across k=2..12.
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4 space-y-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <Globe2 className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
-                <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 03</span>
+                <span className="font-mono-telemetry text-[11px] text-[#8A847A]">Step 03</span>
               </div>
-              <h3 className="font-headline font-medium text-base text-[#E9E9D7]">
+              <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
                 WebGL map and UMAP explorer
               </h3>
-              <p className="text-xs text-[#B5B2A6] leading-relaxed">
+              <p className="text-xs text-[#B5B2A6] leading-snug">
                 Cross-filtered cluster hotspots, 2D manifold projections, radar centroids, and p95
                 outlier alerts.
               </p>
@@ -323,7 +323,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-6 px-6 lg:px-8 text-xs text-[#8A847A]">
+      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-5 px-6 lg:px-8 text-xs text-[#8A847A]">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>
             BioCluster Ecological Telemetry Platform · Spatial K-Means &amp; Outlier Analytics
