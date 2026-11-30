@@ -58,14 +58,6 @@ const BIOME_SHOWCASE = [
   },
 ];
 
-const PALETTE_SWATCHES = [
-  { name: "Yellow Metal", hex: "#6C6139" },
-  { name: "Satin Linen", hex: "#E9E9D7" },
-  { name: "Jaffa", hex: "#EA8C42" },
-  { name: "Olivine", hex: "#A3BD7A" },
-  { name: "Warm Bark", hex: "#161513" },
-];
-
 export default function LandingPage() {
   const { data: datasets } = useQuery({
     queryKey: ["datasets"],
@@ -333,31 +325,6 @@ export default function LandingPage() {
                 Cross-filtered cluster hotspots, 2D manifold projections, radar centroids, and p95
                 outlier alerts.
               </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-5 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-medium text-[#E9E9D7]">
-                Tropical Wildlife Rainforest Palette
-              </div>
-              <div className="text-xs text-[#8A847A] mt-0.5">
-                Color tokens calibrated for ecological cluster separation and long field sessions.
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-5">
-              {PALETTE_SWATCHES.map((sw) => (
-                <div key={sw.name} className="flex items-center gap-2.5">
-                  <span
-                    className="w-5 h-5 rounded-md border border-[#E9E9D7]/20"
-                    style={{ backgroundColor: sw.hex }}
-                  />
-                  <div className="leading-tight">
-                    <div className="text-xs text-[#E9E9D7]">{sw.name}</div>
-                    <div className="font-mono-telemetry text-[11px] text-[#8A847A]">{sw.hex}</div>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
