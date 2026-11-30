@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: biocluster-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -e ./backend && python -m execution.bootstrap_render
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.7"
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+
+  - type: web
+    name: biocluster-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22.19.0"
+      - key: BACKEND_INTERNAL_URL
+        fromService:
+          type: web
+          name: biocluster-api
+          property: hostport
