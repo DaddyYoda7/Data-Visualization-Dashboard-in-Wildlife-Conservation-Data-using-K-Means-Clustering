@@ -99,39 +99,43 @@ def fetch_gbif_records(
             collected: list[dict[str, Any]] = []
             offset = 0
             page_limit = min(300, records_per_species)
-            while len(collected) < records_per_species:
-                payload = _fetch_json_with_retry(
-                    client,
-                    f"{GBIF_BASE}/occurrence/search",
-                    params={
-                        "scientificName": spec.scientific_name,
-                        "hasCoordinate": "true",
-                        "hasGeospatialIssue": "false",
-                        "occurrenceStatus": "PRESENT",
-                        "limit": page_limit,
-                        "offset": offset,
-                    },
-                )
-                results = payload.get("results", [])
-                if not results:
-                    break
-                for row in results:
-                    if row.get("decimalLatitude") is None or row.get("decimalLongitude") is None:
-                        continue
-                    sp_key = row.get("speciesKey") or row.get("taxonKey")
-                    occ_iucn = str(row.get("iucnRedListCategory") or "").upper()
-                    if occ_iucn in IUCN_THREAT_WEIGHTS and occ_iucn not in {"NE", "DD"}:
-                        iucn_code = occ_iucn
-                    else:
-                        iucn_code = _resolve_iucn_category(client, sp_key, spec, iucn_cache)
-                    row["_resolved_iucn"] = iucn_code
-                    row["_spec_name"] = spec.scientific_name
-                    collected.append(row)
-                    if len(collected) >= records_per_species:
+            try:
+                while len(collected) < records_per_species:
+                    payload = _fetch_json_with_retry(
+                        client,
+                        f"{GBIF_BASE}/occurrence/search",
+                        params={
+                            "scientificName": spec.scientific_name,
+                            "hasCoordinate": "true",
+                            "hasGeospatialIssue": "false",
+                            "occurrenceStatus": "PRESENT",
+                            "limit": page_limit,
+                            "offset": offset,
+                        },
+                    )
+                    results = payload.get("results", [])
+                    if not results:
                         break
-                if payload.get("endOfRecords") or len(results) < page_limit:
-                    break
-                offset += page_limit
+                    for row in results:
+                        if row.get("decimalLatitude") is None or row.get("decimalLongitude") is None:
+                            continue
+                        sp_key = row.get("speciesKey") or row.get("taxonKey")
+                        occ_iucn = str(row.get("iucnRedListCategory") or "").upper()
+                        if occ_iucn in IUCN_THREAT_WEIGHTS and occ_iucn not in {"NE", "DD"}:
+                            iucn_code = occ_iucn
+                        else:
+                            iucn_code = _resolve_iucn_category(client, sp_key, spec, iucn_cache)
+                        row["_resolved_iucn"] = iucn_code
+                        row["_spec_name"] = spec.scientific_name
+                        collected.append(row)
+                        if len(collected) >= records_per_species:
+                            break
+                    if payload.get("endOfRecords") or len(results) < page_limit:
+                        break
+                    offset += page_limit
+            except RuntimeError:
+                if not collected:
+                    continue
 
             cache_file.write_text(json.dumps(collected), encoding="utf-8")
             raw_records.extend(collected)
