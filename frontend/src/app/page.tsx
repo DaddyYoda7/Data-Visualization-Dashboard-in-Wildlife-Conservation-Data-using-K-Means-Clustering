@@ -77,7 +77,7 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col bg-[#161513] text-[#E9E9D7]">
       {/* Quiet Translucent Navigation */}
       <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[#161513]/85 backdrop-blur-md border-b border-[#E9E9D7]/[0.08]">
-        <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <BioClusterLogo className="h-7 w-7" />
             <span className="font-headline font-semibold text-base tracking-tight text-[#E9E9D7]">
@@ -173,37 +173,40 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. Satin Linen (#E9E9D7) Biome Showcase */}
-      <section id="biome-segments" className="w-full bg-[#E9E9D7] text-[#161513] py-20 px-6">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="font-mono-telemetry text-xs text-[#6C6139]">
+      {/* 2. Satin Linen (#E9E9D7) Full-Page Biome Showcase */}
+      <section
+        id="biome-segments"
+        className="min-h-[100dvh] w-full bg-[#E9E9D7] text-[#161513] py-24 px-6 lg:px-8 flex items-center"
+      >
+        <div className="max-w-7xl w-full mx-auto space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-3xl">
+              <div className="font-mono-telemetry text-xs tracking-wide text-[#6C6139]">
                 01 / Ecological segmentation
               </div>
-              <h2 className="font-headline font-semibold text-3xl text-[#161513] tracking-[-0.015em]">
+              <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
                 Tropical biome segments and species telemetry
               </h2>
-              <p className="text-sm sm:text-base text-[#3F3B2E]">
+              <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
                 K-Means centroid assignments across four flagship rainforest indicator species,
                 comparing regional density against habitat fragmentation.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#161513]/[0.06] border border-[#161513]/10 font-mono-telemetry text-xs text-[#161513]">
+            <div className="shrink-0 self-start lg:self-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-[#161513]/[0.06] border border-[#161513]/10 font-mono-telemetry text-xs text-[#161513]">
               <span>Silhouette {latestRun ? latestRun.silhouette.toFixed(3) : "0.384"}</span>
               <span className="text-[#6C6139]">·</span>
               <span>k={latestRun ? latestRun.k : 5}</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {BIOME_SHOWCASE.map((card) => (
               <Link
                 key={card.species}
                 href="/dashboard"
-                className="group bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/60 transition-colors duration-150 flex flex-col"
+                className="group bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/65 shadow-[0_6px_18px_rgba(22,21,19,0.1)] hover:shadow-[0_24px_48px_-12px_rgba(22,21,19,0.42)] hover:-translate-y-2 transition-[transform,box-shadow,border-color] duration-200 ease-out flex flex-col"
               >
-                <div className="relative h-52 w-full overflow-hidden">
+                <div className="relative h-56 w-full overflow-hidden">
                   <img
                     src={card.img}
                     alt={card.species}
@@ -211,31 +214,33 @@ export default function LandingPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18] via-transparent to-transparent" />
                   <span
-                    className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono-telemetry font-medium ${card.badgeStyle}`}
+                    className={`absolute top-3.5 left-3.5 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono-telemetry font-medium ${card.badgeStyle}`}
                   >
                     {card.clusterTag}
                   </span>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                   <div>
                     <div className="font-mono-telemetry text-xs text-[#8A847A]">
                       {card.clusterLabel}
                     </div>
-                    <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1">
+                    <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1.5 leading-snug">
                       {card.species}
                     </h3>
-                    <div className="text-xs text-[#B5B2A6] mt-0.5">{card.scientific}</div>
+                    <div className="text-xs text-[#B5B2A6] mt-1">{card.scientific}</div>
                   </div>
 
-                  <div className="space-y-2 pt-3 border-t border-[#E9E9D7]/[0.08]">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#8A847A]">Biome</span>
-                      <span className="text-[#E9E9D7] truncate max-w-[150px]">{card.habitat}</span>
+                  <div className="space-y-2.5 pt-4 border-t border-[#E9E9D7]/[0.08]">
+                    <div className="flex items-baseline justify-between gap-3 text-xs">
+                      <span className="text-[#8A847A] shrink-0">Biome</span>
+                      <span className="text-[#E9E9D7] text-right leading-snug">{card.habitat}</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#8A847A]">Threat index</span>
-                      <span className="font-mono-telemetry text-[#EA8C42]">{card.threatLabel}</span>
+                    <div className="flex items-baseline justify-between gap-3 text-xs">
+                      <span className="text-[#8A847A] shrink-0">Threat index</span>
+                      <span className="font-mono-telemetry text-[#EA8C42] text-right">
+                        {card.threatLabel}
+                      </span>
                     </div>
                     <div className="w-full h-1.5 bg-[#262421] rounded-sm overflow-hidden">
                       <div
@@ -251,33 +256,33 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. Analytical Pipeline & Tropical Palette Reference */}
-      <section className="w-full bg-[#161513] py-20 px-6 border-t border-[#E9E9D7]/[0.08]">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="font-mono-telemetry text-xs text-[#EA8C42]">
+      {/* 3. Analytical Pipeline */}
+      <section className="w-full bg-[#161513] py-24 px-6 lg:px-8 border-t border-[#E9E9D7]/[0.08]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="font-mono-telemetry text-xs tracking-wide text-[#EA8C42]">
                 02 / Analytical workflow
               </div>
-              <h2 className="font-headline font-semibold text-3xl text-[#E9E9D7] tracking-[-0.015em]">
+              <h2 className="font-headline font-semibold text-3xl text-[#E9E9D7] tracking-[-0.02em] leading-[1.15]">
                 Deterministic clustering pipeline
               </h2>
-              <p className="text-sm text-[#B5B2A6]">
+              <p className="text-sm sm:text-base text-[#B5B2A6] leading-relaxed">
                 Columnar Apache Parquet lakehouse paired with Scikit-learn K-Means and WebGL spatial
                 filtering.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               <Link
                 href="/dashboard"
-                className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
+                className="h-10 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#262421] hover:bg-[#302d29] border border-[#E9E9D7]/[0.08] text-xs font-medium text-[#E9E9D7] transition-colors duration-150"
               >
                 <span>Overview dashboard</span>
                 <ArrowRight className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/studio"
-                className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] text-xs font-medium text-[#161513] transition-colors duration-150"
+                className="h-10 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] text-xs font-medium text-[#161513] transition-colors duration-150"
               >
                 <span>Clustering studio</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -285,8 +290,8 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-5 space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <Database className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
                 <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 01</span>
@@ -300,7 +305,7 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-5 space-y-3">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <SlidersHorizontal className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
                 <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 02</span>
@@ -314,7 +319,7 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-5 space-y-3">
+            <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-6 space-y-4 shadow-[0_6px_18px_rgba(0,0,0,0.24)] hover:-translate-y-2 hover:border-[#EA8C42]/50 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] transition-[transform,box-shadow,border-color] duration-200 ease-out">
               <div className="flex items-center justify-between">
                 <Globe2 className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
                 <span className="font-mono-telemetry text-xs text-[#8A847A]">Step 03</span>
@@ -331,7 +336,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-6 px-6 text-xs text-[#8A847A]">
+      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-6 px-6 lg:px-8 text-xs text-[#8A847A]">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>
             BioCluster Ecological Telemetry Platform · Spatial K-Means &amp; Outlier Analytics
