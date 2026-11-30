@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Activity,
+  Compass,
+  Database,
+  LayoutDashboard,
+  SlidersHorizontal,
+} from "lucide-react";
+import React from "react";
+import { BioClusterLogo } from "./BioClusterLogo";
+
+interface AppShellProps {
+  children: React.ReactNode;
+  activeK?: number;
+  queryMs?: number;
+  datasetCount?: number;
+}
+
+const NAV_ITEMS = [
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/studio", label: "Clustering studio", icon: SlidersHorizontal },
+  { href: "/lakehouse", label: "Data lakehouse", icon: Database },
+  { href: "/", label: "Observatory", icon: Compass },
+];
+
+export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellProps) {
+  const pathname = usePathname();
+
+  return (
+    <div className="min-h-screen flex bg-[#161513] text-[#E9E9D7]">
+      {/* Quiet 240px Sidebar */}
+      <aside className="w-60 shrink-0 hidden md:flex flex-col justify-between bg-[#12110F] border-r border-[#E9E9D7]/[0.08] p-4">
+        <div className="space-y-6">
+          <Link href="/" className="flex items-center gap-2.5 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA8C42] rounded-lg">
+            <BioClusterLogo className="h-7 w-7 shrink-0" />
+            <span className="font-headline font-semibold text-[17px] tracking-tight text-[#E9E9D7]">
+              BioCluster
+            </span>
+          </Link>
+
+          <div>
+            <div className="px-2.5 mb-2 text-xs text-[#8A847A]">Workspace</div>
+            <nav className="space-y-1" aria-label="Primary sidebar navigation">
+              {NAV_ITEMS.map((item) => {
+                const active = pathname === item.href;
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`h-9 flex items-center justify-between px-2.5 rounded-lg text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA8C42] ${
+                      active
+                        ? "bg-[#262421] text-[#E9E9D7] font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] border border-[#E9E9D7]/[0.08]"
+                        : "text-[#B5B2A6] hover:bg-[#1C1A18] hover:text-[#E9E9D7]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-4 flex items-center justify-center shrink-0">
+                        <Icon
+                          className={`w-4 h-4 ${active ? "text-[#EA8C42]" : "text-[#8A847A]"}`}
+                          strokeWidth={1.5}
+                        />
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    {item.href === "/studio" && activeK ? (
+                      <span className="font-mono-telemetry text-xs text-[#8A847A]">
+                        k={activeK}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-[#8A847A]">Telemetry engine</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A3BD7A]" />
+            </div>
+            <div className="flex items-center gap-2 text-xs text-[#E9E9D7]">
+              <Activity className="w-4 h-4 text-[#8A847A]" strokeWidth={1.5} />
+              <span>DuckDB + Polars</span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-[#8A847A] font-mono-telemetry pt-1 border-t border-[#E9E9D7]/[0.06]">
+              <span>Query time</span>
+              <span className="text-[#B5B2A6]">{queryMs ? `${queryMs} ms` : "Ready"}</span>
+            </div>
+            {typeof datasetCount === "number" ? (
+              <div className="flex items-center justify-between text-xs text-[#8A847A] font-mono-telemetry">
+                <span>Datasets</span>
+                <span className="text-[#B5B2A6]">{datasetCount}</span>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="px-2.5 py-2 text-xs text-[#8A847A]">
+            <div className="text-[#B5B2A6] font-medium">GBIF Open Occurrence</div>
+            <div>Course 24BEAML502 · Team 1</div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="md:hidden h-14 flex items-center justify-between px-4 bg-[#12110F] border-b border-[#E9E9D7]/[0.08]">
+          <Link href="/" className="flex items-center gap-2">
+            <BioClusterLogo className="h-6 w-6" />
+            <span className="font-headline font-semibold text-base">BioCluster</span>
+          </Link>
+          <div className="flex items-center gap-2 text-xs">
+            <Link
+              href="/dashboard"
+              className="px-3 py-1.5 rounded-lg bg-[#262421] text-[#E9E9D7]"
+            >
+              Overview
+            </Link>
+            <Link
+              href="/studio"
+              className="px-3 py-1.5 rounded-lg bg-[#EA8C42] text-[#161513] font-medium"
+            >
+              Studio
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 min-w-0">{children}</main>
+      </div>
+    </div>
+  );
+}

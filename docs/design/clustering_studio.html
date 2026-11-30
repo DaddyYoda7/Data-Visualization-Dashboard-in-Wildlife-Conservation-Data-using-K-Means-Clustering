@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"secondary-fixed":"#c4e7ff","on-error-container":"#ffdad6","tertiary-fixed":"#ffddb8","primary-fixed-dim":"#4edea3","surface-container":"#19211f","inverse-primary":"#006c49","secondary":"#7bd0ff","on-tertiary-container":"#523200","primary":"#4edea3","surface-variant":"#2e3634","surface-container-low":"#151d1b","tertiary-fixed-dim":"#ffb95f","primary-fixed":"#6ffbbe","inverse-surface":"#dce4e1","on-primary-fixed":"#002113","tertiary-container":"#e29100","on-primary-fixed-variant":"#005236","secondary-fixed-dim":"#7bd0ff","on-tertiary-fixed-variant":"#653e00","on-secondary-fixed-variant":"#004c69","on-surface-variant":"#bbcabf","on-error":"#690005","surface":"#0d1513","on-tertiary":"#472a00","surface-dim":"#0d1513","surface-bright":"#333b38","surface-container-lowest":"#08100e","on-surface":"#dce4e1","surface-container-highest":"#2e3634","outline":"#86948a","surface-container-high":"#232c29","error":"#ffb4ab","on-secondary":"#00354a","outline-variant":"#3c4a42","on-secondary-fixed":"#001e2c","on-secondary-container":"#00374d","surface-tint":"#4edea3","inverse-on-surface":"#2a3230","background":"#0d1513","secondary-container":"#00a6e0","on-primary":"#003824","on-background":"#dce4e1","on-tertiary-fixed":"#2a1700","error-container":"#93000a","on-primary-container":"#00422b","primary-container":"#10b981","tertiary":"#ffb95f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Space Grotesk"],"display":["Space Grotesk"],"body":["Inter"],"label":["Public Sans"]},"fontSize":{}}}}</script></head><body class="bg-background font-body text-on-surface min-h-screen"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-5 flex items-center gap-3"><img alt="BioCluster Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCc4jI5LNTLKPhoashgFGfJUHf3R5hybQjAYdculi5RxPv9pyewtE79RfyXbjW0-HK5cpk8hPmFwXZmhY4DBHwwc4Q1V_vyUORYC8yM-hOxb6OZae4NXDxsGjU4Rm-8izO-N1jdya4SOgoljPdRVTrmkj5H5XhNM7YH-nvLdTcSL6g3l0Z7NvcivEcPyxdA7Pvc4j8ulhGCwipOtIDG_kSZQQQarVY9cJkDs9wIDtd4"/><div class="flex flex-col"><span class="font-headline font-bold text-base tracking-tight text-on-surface">BioCluster</span><span class="font-label text-[10px] uppercase tracking-wider text-primary">Telemetry OS</span></div></div><div class="px-3 mt-4"><nav class="space-y-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="overview-dashboard" href="#"><span class="flex-1">Overview Dashboard</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-lg shadow-sm transition-all group bg-primary-container text-on-primary-container font-semibold" data-path="clustering-studio" href="#"><span class="flex-1">Clustering Studio</span><span class="font-headline text-[11px] px-1.5 py-0.5 rounded bg-surface-container-lowest/40 text-on-primary-container font-medium">k=5</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="data-lakehouse" href="#"><span class="flex-1">Data Lakehouse</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="anomaly-inspector" href="#"><span class="flex-1">Anomaly Inspector</span><span class="font-headline text-[10px] px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-medium">3 CR</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="exports" href="#"><span class="flex-1">Exports</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="settings" href="#"><span class="flex-1">Settings</span></a></nav></div></div><div class="p-3 space-y-3"><div class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-label text-on-surface-variant uppercase tracking-wider">Engine Telemetry</span><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span></div><div class="flex items-center gap-1.5 text-xs text-primary font-medium"><span class="material-symbols-outlined text-[14px]">bolt</span><span class="truncate">DuckDB v1.1.0 • Connected</span></div><div class="text-[10px] text-on-surface-variant/80 flex justify-between"><span>Query Latency</span><span class="text-secondary font-mono">14.2ms</span></div></div><div class="pt-2 flex items-center justify-between px-2"><div class="flex items-center gap-2.5 min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="text-xs font-semibold text-on-surface truncate">Dr. A. Vance</span><span class="text-[10px] text-on-surface-variant truncate">Lead Ecologist</span></div></div><button class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-4"><img alt="BioCluster Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCc4jI5LNTLKPhoashgFGfJUHf3R5hybQjAYdculi5RxPv9pyewtE79RfyXbjW0-HK5cpk8hPmFwXZmhY4DBHwwc4Q1V_vyUORYC8yM-hOxb6OZae4NXDxsGjU4Rm-8izO-N1jdya4SOgoljPdRVTrmkj5H5XhNM7YH-nvLdTcSL6g3l0Z7NvcivEcPyxdA7Pvc4j8ulhGCwipOtIDG_kSZQQQarVY9cJkDs9wIDtd4"/><span class="font-headline font-bold text-sm tracking-wide text-on-surface uppercase">BioCluster Telemetry Console</span><div class="hidden md:flex items-center gap-2 ml-4 px-3 py-1 rounded-full bg-surface-container text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">layers</span><span>Active Sanctuary: Virunga-Kagera Transboundary</span></div></div><div class="flex items-center gap-4"><div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">search</span><span>Search telemetry coordinates, tag IDs...</span><kbd class="ml-3 text-[10px] px-1.5 py-0.5 rounded bg-surface-variant text-on-surface">⌘K</kbd></div><button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all relative" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-error"></span></button><button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[18px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Sticky Top Global Pipeline Toolbar -->
+<div class="sticky top-16 z-30 w-full bg-surface-container-lowest/90 backdrop-blur-xl px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-md">
+<!-- Left Cluster: Dataset & Sweep Status -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Dataset Parquet Tag -->
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">dataset</span>
+<span class="font-mono font-medium tracking-tight text-on-surface">wildlife_global_100k.parquet</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-[10px] font-mono text-on-surface-variant font-medium">124,850 rows · 0.2% nulls</span>
+</div>
+<!-- SSE Live Pipeline Indicator -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-xs text-on-surface">
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label text-xs font-semibold text-primary">Sweep Complete</span>
+<span class="text-[10px] font-mono text-on-surface-variant">(4.2s via WebWorker)</span>
+</div>
+<!-- Preset Selector -->
+<div class="relative flex items-center">
+<select class="appearance-none bg-surface-container-high text-xs text-on-surface font-medium pl-8 pr-7 py-1.5 rounded-lg focus:outline-none cursor-pointer">
+<option selected="">Conservation IUCN Standard v3.2</option>
+<option>CITES Appendix-I Urgent Isolation</option>
+<option>High-Resolution Alpine Corridor</option>
+<option>Savanna Ungulate Mass Migration</option>
+</select>
+<span class="material-symbols-outlined absolute left-2.5 text-[15px] text-tertiary pointer-events-none">tune</span>
+<span class="material-symbols-outlined absolute right-2 text-[16px] text-on-surface-variant pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+<!-- Right Cluster: Model Actions & DuckDB Sync -->
+<div class="flex items-center gap-2.5">
+<!-- Save Model -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-xs font-medium text-on-surface transition-all shadow-sm group">
+<span class="material-symbols-outlined text-[15px] text-secondary group-hover:scale-110 transition-transform">save</span>
+<span>Save .joblib Model</span>
+</button>
+<!-- Re-index DuckDB -->
+<button class="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all" title="Re-index DuckDB Virtual Memory">
+<span class="material-symbols-outlined text-[17px]">sync</span>
+</button>
+<!-- Primary Action CTA -->
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-fixed text-on-primary font-headline text-xs font-bold tracking-tight shadow-md hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:rotate-45">auto_awesome</span>
+<span>Apply k=5 &amp; Launch Dashboard</span>
+</button>
+</div>
+</div>
+<!-- Main Multi-Column Studio Content -->
+<div class="w-full px-8 py-6 flex flex-col xl:flex-row gap-6 items-start">
+<!-- COLUMN 1: Preprocessing & Hyperparameter Workbench Panel (320px) -->
+<div class="w-full xl:w-[320px] shrink-0 bg-surface-container-low rounded-xl p-4 text-xs space-y-5 shadow-lg">
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary">science</span>
+<span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Pipeline Config</span>
+</div>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container text-secondary">Step 1 of 3</span>
+</div>
+<!-- Feature Selection & Weights -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-semibold text-on-surface uppercase tracking-wide">Feature Weights &amp; Mask</span>
+<span class="text-[10px] font-mono text-primary font-semibold">5 / 5 active</span>
+</div>
+<div class="space-y-2">
+<!-- Feature 1 -->
+<div class="p-2 rounded-lg bg-surface-container space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-mono text-[11px] font-medium text-on-surface">population_estimate</span>
+</label>
+<span class="text-[10px] font-mono text-secondary px-1.5 py-0.2 rounded bg-surface-container-lowest">88.4% var</span>
+</div>
+<div class="flex items-center gap-2 pl-5">
+<span class="text-[10px] font-mono text-on-surface-variant">wt:</span>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-lg cursor-pointer" max="2.0" min="0.1" step="0.1" type="range" value="1.0"/>
+<span class="text-[10px] font-mono font-semibold text-on-surface w-6 text-right">1.0</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="p-2 rounded-lg bg-surface-container space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-mono text-[11px] font-medium text-on-surface">sighting_frequency</span>
+</label>
+<span class="text-[10px] font-mono text-secondary px-1.5 py-0.2 rounded bg-surface-container-lowest">79.1% var</span>
+</div>
+<div class="flex items-center gap-2 pl-5">
+<span class="text-[10px] font-mono text-on-surface-variant">wt:</span>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-lg cursor-pointer" max="2.0" min="0.1" step="0.1" type="range" value="1.2"/>
+<span class="text-[10px] font-mono font-semibold text-on-surface w-6 text-right">1.2</span>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="p-2 rounded-lg bg-surface-container space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-mono text-[11px] font-medium text-on-surface">habitat_quality_score</span>
+</label>
+<span class="text-[10px] font-mono text-secondary px-1.5 py-0.2 rounded bg-surface-container-lowest">91.5% var</span>
+</div>
+<div class="flex items-center gap-2 pl-5">
+<span class="text-[10px] font-mono text-on-surface-variant">wt:</span>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-lg cursor-pointer" max="2.0" min="0.1" step="0.1" type="range" value="1.5"/>
+<span class="text-[10px] font-mono font-semibold text-on-surface w-6 text-right">1.5</span>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="p-2 rounded-lg bg-surface-container space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-mono text-[11px] font-medium text-error">threat_level_score</span>
+</label>
+<span class="text-[10px] font-mono text-error px-1.5 py-0.2 rounded bg-surface-container-lowest">94.8% var</span>
+</div>
+<div class="flex items-center gap-2 pl-5">
+<span class="text-[10px] font-mono text-on-surface-variant">wt:</span>
+<input class="w-full accent-error h-1 bg-surface-container-highest rounded-lg cursor-pointer" max="2.0" min="0.1" step="0.1" type="range" value="1.8"/>
+<span class="text-[10px] font-mono font-semibold text-error w-6 text-right">1.8</span>
+</div>
+</div>
+<!-- Feature 5 -->
+<div class="p-2 rounded-lg bg-surface-container space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-mono text-[11px] font-medium text-on-surface">migration_distance_km</span>
+</label>
+<span class="text-[10px] font-mono text-secondary px-1.5 py-0.2 rounded bg-surface-container-lowest">64.2% var</span>
+</div>
+<div class="flex items-center gap-2 pl-5">
+<span class="text-[10px] font-mono text-on-surface-variant">wt:</span>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-lg cursor-pointer" max="2.0" min="0.1" step="0.1" type="range" value="0.9"/>
+<span class="text-[10px] font-mono font-semibold text-on-surface w-6 text-right">0.9</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Preprocessing Scaler Segmented Control -->
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-semibold text-on-surface uppercase tracking-wide">Feature Scaler</span>
+<span class="text-[9px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded">Best for Outliers</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-surface-container">
+<button class="py-1.5 px-2 rounded font-mono text-[10px] font-semibold bg-primary text-on-primary transition-all text-center">RobustScaler</button>
+<button class="py-1.5 px-2 rounded font-mono text-[10px] font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all text-center">StandardScaler</button>
+<button class="py-1.5 px-2 rounded font-mono text-[10px] font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all text-center">MinMaxScaler</button>
+<button class="py-1.5 px-2 rounded font-mono text-[10px] font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all text-center">Quantile</button>
+</div>
+</div>
+<!-- Outlier Handling & Noise Clipping -->
+<div class="space-y-2.5 pt-2">
+<span class="font-label text-[11px] font-semibold text-on-surface uppercase tracking-wide">Outlier &amp; Metric Filters</span>
+<div class="p-2.5 rounded-lg bg-surface-container space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface">IQR Outlier Clipping (1.5×)</span>
+<input checked="" class="w-4 h-4 rounded bg-surface-container-highest accent-primary cursor-pointer" type="checkbox"/>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-relaxed">
+            Filtered <span class="font-mono text-secondary">6,242</span> telemetry artifacts prior to distance calculation.
+          </p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center justify-between">
+<label class="text-xs font-medium text-on-surface cursor-pointer" for="cosine-metric">Cosine Metric for Movement</label>
+<input class="w-4 h-4 rounded bg-surface-container-highest accent-primary cursor-pointer" id="cosine-metric" type="checkbox"/>
+</div>
+</div>
+<!-- Algorithm & Hyperparameters -->
+<div class="space-y-3 pt-2">
+<span class="font-label text-[11px] font-semibold text-on-surface uppercase tracking-wide">Algorithm &amp; Hyperparameters</span>
+<div class="space-y-1">
+<label class="text-[10px] font-mono text-on-surface-variant">Estimator</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container text-xs text-on-surface font-mono py-1.5 px-2.5 rounded-lg focus:outline-none cursor-pointer">
+<option>MiniBatchKMeans (batch_size=2048, init=k-means++)</option>
+<option>KMeans (Full Exact Lloyd)</option>
+<option>BisectingKMeans (hierarchical)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[15px] text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- k-Sweep Range Slider -->
+<div class="p-2.5 rounded-lg bg-surface-container space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface">k-Search Range</span>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">k=5 (Optimal Knee)</span>
+</div>
+<input class="w-full accent-tertiary h-1.5 bg-surface-container-highest rounded-lg cursor-pointer" max="12" min="2" step="1" type="range" value="5"/>
+<div class="flex justify-between text-[9px] font-mono text-on-surface-variant">
+<span>k=2</span>
+<span>k=4</span>
+<span class="text-tertiary font-bold">k=5</span>
+<span>k=8</span>
+<span>k=10</span>
+<span>k=12</span>
+</div>
+</div>
+<!-- Hyperparameter Grid -->
+<div class="grid grid-cols-3 gap-1.5 text-center">
+<div class="p-2 rounded bg-surface-container">
+<span class="block text-[9px] text-on-surface-variant font-mono">max_iter</span>
+<span class="font-mono font-semibold text-xs text-on-surface">300</span>
+</div>
+<div class="p-2 rounded bg-surface-container">
+<span class="block text-[9px] text-on-surface-variant font-mono">tol</span>
+<span class="font-mono font-semibold text-xs text-on-surface">1e-4</span>
+</div>
+<div class="p-2 rounded bg-surface-container">
+<span class="block text-[9px] text-on-surface-variant font-mono">seed</span>
+<span class="font-mono font-semibold text-xs text-on-surface">42</span>
+</div>
+</div>
+<!-- Sweep Execution Button -->
+<button class="w-full py-2.5 px-3 rounded-lg bg-surface-container hover:bg-primary-container text-primary hover:text-on-primary-container font-headline text-xs font-bold tracking-tight transition-all flex items-center justify-center gap-2 shadow-sm group">
+<span class="material-symbols-outlined text-[16px] group-hover:animate-pulse">bolt</span>
+<span>Run Live k-Sweep</span>
+</button>
+</div>
+</div>
+<!-- COLUMN 2: Main Analytical Workspace (flex-1) -->
+<div class="flex-1 w-full space-y-6 min-w-0">
+<!-- TOP ROW: Diagnostic Visualizers (2-Column Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Panel 1: Elbow Method (WCSS / Inertia) Curve -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-on-surface">Elbow Method Curve</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container text-secondary font-medium">Inertia / WCSS</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Sum of squared distances of samples to their closest cluster center.</p>
+</div>
+<!-- Chart Micro-controls -->
+<div class="flex items-center gap-1 bg-surface-container rounded-lg p-0.5">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Zoom in">
+<span class="material-symbols-outlined text-[14px]">zoom_in</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Pan">
+<span class="material-symbols-outlined text-[14px]">pan_tool</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Export SVG">
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</div>
+<!-- Inline SVG Visualizer -->
+<div class="relative w-full h-56 bg-surface-container rounded-lg p-3 flex flex-col justify-between overflow-hidden">
+<!-- Background Grid Lines -->
+<svg class="absolute inset-0 w-full h-full text-surface-container-highest" fill="none" preserveaspectratio="none" viewbox="0 0 400 200">
+<line opacity="0.3" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="380" y1="40" y2="40"></line>
+<line opacity="0.3" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="380" y1="80" y2="80"></line>
+<line opacity="0.3" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="380" y1="120" y2="120"></line>
+<line opacity="0.3" stroke="currentColor" stroke-dasharray="3 3" x1="40" x2="380" y1="160" y2="160"></line>
+<!-- Optimal Knee Guideline (at k=5 -> x ≈ 142) -->
+<line opacity="0.8" stroke="#F59E0B" stroke-dasharray="4 4" stroke-width="1.5" x1="142" x2="142" y1="20" y2="170"></line>
+<!-- Inertia Smooth Falloff Curve -->
+<path d="M 50 30 Q 90 85, 142 115 T 235 148 T 328 162 T 375 168" fill="none" stroke="#7bd0ff" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Scatter Points k=2 to k=12 -->
+<circle cx="50" cy="30" fill="#7bd0ff" r="3.5"></circle>
+<circle cx="73" cy="58" fill="#7bd0ff" r="3.5"></circle>
+<circle cx="96" cy="78" fill="#7bd0ff" r="3.5"></circle>
+<circle cx="119" cy="98" fill="#7bd0ff" r="3.5"></circle>
+<!-- Knee Point at k=5 -->
+<circle cx="142" cy="115" fill="#F59E0B" fill-opacity="0.25" r="6"></circle>
+<circle cx="142" cy="115" fill="#F59E0B" r="4"></circle>
+<circle cx="165" cy="126" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="188" cy="134" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="211" cy="141" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="235" cy="148" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="281" cy="156" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="328" cy="162" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+<circle cx="375" cy="168" fill="#7bd0ff" opacity="0.7" r="3"></circle>
+</svg>
+<!-- Knee Indicator Badge -->
+<div class="absolute top-4 left-36 z-10 px-2.5 py-1 rounded bg-surface-container-lowest/90 backdrop-blur-md shadow-md flex items-center gap-1.5">
+<span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-mono text-[10px] font-bold text-tertiary">KneeLocator: k=5 (ΔInertia: -42.8%)</span>
+</div>
+<!-- Coordinate Scale Footers -->
+<div class="z-10 flex justify-between text-[9px] font-mono text-on-surface-variant pt-2">
+<span>942k (k=2)</span>
+<span>580k</span>
+<span class="text-tertiary font-bold">312k (k=5)</span>
+<span>240k</span>
+<span>180k (k=12)</span>
+</div>
+<div class="z-10 flex justify-between text-[8px] font-mono text-on-surface-variant/60 uppercase">
+<span>k=2</span>
+<span>k=3</span>
+<span>k=4</span>
+<span class="text-tertiary font-bold">k=5</span>
+<span>k=6</span>
+<span>k=7</span>
+<span>k=8</span>
+<span>k=9</span>
+<span>k=10</span>
+<span>k=11</span>
+<span>k=12</span>
+</div>
+</div>
+<!-- Mini Summary Stats Strip -->
+<div class="grid grid-cols-3 gap-2 pt-1 border-none">
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">Curvature Radius</span>
+<span class="font-mono text-xs font-semibold text-on-surface">0.84 rad</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">2nd Derivative</span>
+<span class="font-mono text-xs font-semibold text-tertiary">Peak at k=5</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">Convergence</span>
+<span class="font-mono text-xs font-semibold text-primary">14 iters</span>
+</div>
+</div>
+</div>
+<!-- Panel 2: Multi-Metric Cluster Validation Matrix -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+<!-- Header & Legend -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-on-surface">Multi-Metric Validation Matrix</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Concurrence across distinct unsupervised partition algorithms.</p>
+</div>
+<!-- Metric Legends -->
+<div class="flex flex-col gap-1 items-end text-[10px] font-mono">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-1 rounded bg-primary"></span>
+<span class="text-on-surface font-medium">Silhouette (max)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-1 rounded bg-secondary"></span>
+<span class="text-on-surface-variant font-medium">Calinski-Harabasz (max)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-1 rounded bg-secondary-fixed"></span>
+<span class="text-on-surface-variant font-medium">Davies-Bouldin (min)</span>
+</div>
+</div>
+</div>
+<!-- Multi-line SVG Chart -->
+<div class="relative w-full h-56 bg-surface-container rounded-lg p-3 flex flex-col justify-between overflow-hidden">
+<svg class="absolute inset-0 w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 400 200">
+<!-- Grid lines -->
+<line opacity="0.4" stroke="#3c4a42" stroke-dasharray="2 4" x1="30" x2="380" y1="40" y2="40"></line>
+<line opacity="0.4" stroke="#3c4a42" stroke-dasharray="2 4" x1="30" x2="380" y1="90" y2="90"></line>
+<line opacity="0.4" stroke="#3c4a42" stroke-dasharray="2 4" x1="30" x2="380" y1="140" y2="140"></line>
+<!-- Optimal vertical line -->
+<line opacity="0.7" stroke="#4edea3" stroke-dasharray="3 3" stroke-width="1.5" x1="145" x2="145" y1="15" y2="175"></line>
+<!-- Silhouette Score Line (Emerald) -> Peak at k=5 (x=145, y=42) -->
+<path d="M 40 135 C 75 110, 110 60, 145 42 C 180 58, 220 85, 270 110 C 320 130, 360 145, 380 152" fill="none" stroke="#4edea3" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="145" cy="42" fill="#4edea3" r="5"></circle>
+<!-- Calinski-Harabasz Normalized Curve (Cyan) -> Peak at k=5 (x=145, y=55) -->
+<path d="M 40 148 C 70 120, 105 75, 145 55 C 190 70, 240 105, 290 125 C 340 140, 365 155, 380 162" fill="none" stroke="#7bd0ff" stroke-dasharray="4 2" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="145" cy="55" fill="#7bd0ff" r="3.5"></circle>
+<!-- Davies-Bouldin Index (Inverted: lower is better) -> Valley minimum at k=5 (x=145, y=140) -->
+<path d="M 40 50 C 75 80, 110 120, 145 140 C 180 125, 220 100, 270 85 C 320 70, 360 65, 380 62" fill="none" stroke="#c4e7ff" stroke-linecap="round" stroke-width="1.8"></path>
+<circle cx="145" cy="140" fill="#c4e7ff" r="3.5"></circle>
+</svg>
+<!-- Separability Callout Badge -->
+<div class="absolute top-3 left-40 z-10 px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[10px] font-mono font-bold shadow">
+              Peak Validation Separability: s=0.584
+            </div>
+<!-- Footer Scale -->
+<div class="z-10 mt-auto flex justify-between text-[8px] font-mono text-on-surface-variant uppercase">
+<span>k=2</span>
+<span>k=3</span>
+<span>k=4</span>
+<span class="text-primary font-bold">k=5</span>
+<span>k=6</span>
+<span>k=7</span>
+<span>k=8</span>
+<span>k=9</span>
+<span>k=10</span>
+<span>k=11</span>
+<span>k=12</span>
+</div>
+</div>
+<!-- Bottom Stat Callout Bar -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">Silhouette</span>
+<span class="font-mono text-xs font-semibold text-primary">0.584 (Optimal)</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">Calinski-Harabasz</span>
+<span class="font-mono text-xs font-semibold text-secondary">1,842.1 (Strong)</span>
+</div>
+<div class="p-2 rounded bg-surface-container text-center">
+<span class="block text-[9px] text-on-surface-variant font-mono">Davies-Bouldin</span>
+<span class="font-mono text-xs font-semibold text-secondary-fixed">0.68 (Compact)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM ROW: Generated Semantic Cluster Profiles & Partition Scorecard -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">category</span>
+<span class="font-headline font-bold text-sm text-on-surface">Semantic Partition Profiles (k=5)</span>
+</div>
+<span class="text-xs font-mono text-on-surface-variant">124,850 total instances partitioned</span>
+</div>
+<!-- 5 Responsive Cluster Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+<!-- Cluster 0: Core Stronghold -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-md flex flex-col justify-between space-y-4 hover:translate-y-[-2px] transition-transform">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-xs text-primary">C0: Core Stronghold</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-primary/10 text-primary">
+                31,420 rec (25.2%) · Low Threat
+              </span>
+<div class="space-y-1.5 pt-1 text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Habitat Quality</span>
+<span class="font-mono font-semibold text-on-surface">92/100</span>
+</div>
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Sighting Freq</span>
+<span class="font-mono font-semibold text-on-surface">84/100</span>
+</div>
+</div>
+</div>
+<!-- Centroid Z-Score Sparkbars -->
+<div class="space-y-2 pt-2 border-t-0">
+<span class="text-[9px] font-mono text-on-surface-variant uppercase tracking-wider block">Centroid Divergence (σ)</span>
+<div class="space-y-1 text-[10px] font-mono">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Population</span>
+<span class="text-primary font-bold">+1.4σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Habitat</span>
+<span class="text-primary font-bold">+1.8σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Threat Level</span>
+<span class="text-on-surface-variant font-medium">-1.2σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary/40 h-full rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<!-- Dominant Taxa -->
+<div class="pt-2">
+<span class="text-[9px] font-mono text-on-surface-variant block">Dominant Taxa:</span>
+<span class="text-[11px] font-medium text-on-surface truncate block">Primates &amp; Ungulates</span>
+</div>
+</div>
+</div>
+<!-- Cluster 1: Migratory Corridor -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-md flex flex-col justify-between space-y-4 hover:translate-y-[-2px] transition-transform">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-xs text-secondary">C1: Migratory Corridor</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</div>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-secondary/10 text-secondary">
+                28,210 rec (22.6%) · Transboundary
+              </span>
+<div class="space-y-1.5 pt-1 text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Migration Dist</span>
+<span class="font-mono font-semibold text-on-surface">340 km</span>
+</div>
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Range Velocity</span>
+<span class="font-mono font-semibold text-on-surface">4.8 km/h</span>
+</div>
+</div>
+</div>
+<!-- Centroid Z-Score Sparkbars -->
+<div class="space-y-2 pt-2 border-t-0">
+<span class="text-[9px] font-mono text-on-surface-variant uppercase tracking-wider block">Centroid Divergence (σ)</span>
+<div class="space-y-1 text-[10px] font-mono">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Migration Dist</span>
+<span class="text-secondary font-bold">+2.1σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 95%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Habitat</span>
+<span class="text-secondary font-medium">+0.4σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 55%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Threat Level</span>
+<span class="text-on-surface-variant font-medium">+0.2σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary/40 h-full rounded-full" style="width: 48%"></div>
+</div>
+</div>
+<!-- Dominant Taxa -->
+<div class="pt-2">
+<span class="text-[9px] font-mono text-on-surface-variant block">Dominant Taxa:</span>
+<span class="text-[11px] font-medium text-on-surface truncate block">African Elephant, Wildebeest</span>
+</div>
+</div>
+</div>
+<!-- Cluster 2: Critical Poaching / Fragmentation -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-md flex flex-col justify-between space-y-4 hover:translate-y-[-2px] transition-transform">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-xs text-error">C2: Poaching &amp; Fragment</span>
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-error-container text-on-error-container">
+                18,410 rec (14.7%) · CRITICAL RISK
+              </span>
+<div class="space-y-1.5 pt-1 text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Threat Score</span>
+<span class="font-mono font-semibold text-error">94/100</span>
+</div>
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Encroachment</span>
+<span class="font-mono font-semibold text-error">88/100</span>
+</div>
+</div>
+</div>
+<!-- Centroid Z-Score Sparkbars -->
+<div class="space-y-2 pt-2 border-t-0">
+<span class="text-[9px] font-mono text-on-surface-variant uppercase tracking-wider block">Centroid Divergence (σ)</span>
+<div class="space-y-1 text-[10px] font-mono">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Threat Score</span>
+<span class="text-error font-bold">+2.8σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Habitat</span>
+<span class="text-error font-medium">-1.9σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error/30 h-full rounded-full" style="width: 20%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Population</span>
+<span class="text-error font-medium">-1.5σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error/30 h-full rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<!-- Dominant Taxa -->
+<div class="pt-2">
+<span class="text-[9px] font-mono text-on-surface-variant block">Dominant Taxa:</span>
+<span class="text-[11px] font-medium text-error truncate block">Panthera tigris, Black Rhino</span>
+</div>
+</div>
+</div>
+<!-- Cluster 3: Moderate Anthropogenic Buffer -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-md flex flex-col justify-between space-y-4 hover:translate-y-[-2px] transition-transform">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-xs text-tertiary">C3: Anthropogenic Buffer</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-tertiary/10 text-tertiary">
+                24,110 rec (19.3%) · Buffer Fringe
+              </span>
+<div class="space-y-1.5 pt-1 text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Threat Score</span>
+<span class="font-mono font-semibold text-on-surface">58/100</span>
+</div>
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Habitat Quality</span>
+<span class="font-mono font-semibold text-on-surface">64/100</span>
+</div>
+</div>
+</div>
+<!-- Centroid Z-Score Sparkbars -->
+<div class="space-y-2 pt-2 border-t-0">
+<span class="text-[9px] font-mono text-on-surface-variant uppercase tracking-wider block">Centroid Divergence (σ)</span>
+<div class="space-y-1 text-[10px] font-mono">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Threat Score</span>
+<span class="text-tertiary font-bold">+0.8σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Habitat</span>
+<span class="text-on-surface-variant font-medium">-0.3σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary/40 h-full rounded-full" style="width: 45%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Sighting Freq</span>
+<span class="text-tertiary font-medium">+0.9σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<!-- Dominant Taxa -->
+<div class="pt-2">
+<span class="text-[9px] font-mono text-on-surface-variant block">Dominant Taxa:</span>
+<span class="text-[11px] font-medium text-on-surface truncate block">Avian Raptors, Meso-carnivores</span>
+</div>
+</div>
+</div>
+<!-- Cluster 4: Remote Alpine Buffer -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-md flex flex-col justify-between space-y-4 hover:translate-y-[-2px] transition-transform">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-headline font-bold text-xs text-secondary-fixed">C4: Remote High Alpine</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed"></span>
+</div>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-secondary-fixed/10 text-secondary-fixed">
+                22,700 rec (18.2%) · Pristine / Isolated
+              </span>
+<div class="space-y-1.5 pt-1 text-xs">
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Elevation</span>
+<span class="font-mono font-semibold text-on-surface">3,200 m</span>
+</div>
+<div class="flex justify-between text-[11px]">
+<span class="text-on-surface-variant">Human Index</span>
+<span class="font-mono font-semibold text-on-surface">4/100</span>
+</div>
+</div>
+</div>
+<!-- Centroid Z-Score Sparkbars -->
+<div class="space-y-2 pt-2 border-t-0">
+<span class="text-[9px] font-mono text-on-surface-variant uppercase tracking-wider block">Centroid Divergence (σ)</span>
+<div class="space-y-1 text-[10px] font-mono">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Elevation</span>
+<span class="text-secondary-fixed font-bold">+2.4σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full rounded-full" style="width: 98%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Threat Level</span>
+<span class="text-secondary-fixed font-medium">-2.1σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed/30 h-full rounded-full" style="width: 15%"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Density</span>
+<span class="text-on-surface-variant font-medium">-0.8σ</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed/40 h-full rounded-full" style="width: 38%"></div>
+</div>
+</div>
+<!-- Dominant Taxa -->
+<div class="pt-2">
+<span class="text-[9px] font-mono text-on-surface-variant block">Dominant Taxa:</span>
+<span class="text-[11px] font-medium text-on-surface truncate block">Snow Leopard, Mt. Ungulates</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

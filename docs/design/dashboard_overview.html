@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Public+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"secondary-fixed":"#c4e7ff","on-error-container":"#ffdad6","tertiary-fixed":"#ffddb8","primary-fixed-dim":"#4edea3","surface-container":"#19211f","inverse-primary":"#006c49","secondary":"#7bd0ff","on-tertiary-container":"#523200","primary":"#4edea3","surface-variant":"#2e3634","surface-container-low":"#151d1b","tertiary-fixed-dim":"#ffb95f","primary-fixed":"#6ffbbe","inverse-surface":"#dce4e1","on-primary-fixed":"#002113","tertiary-container":"#e29100","on-primary-fixed-variant":"#005236","secondary-fixed-dim":"#7bd0ff","on-tertiary-fixed-variant":"#653e00","on-secondary-fixed-variant":"#004c69","on-surface-variant":"#bbcabf","on-error":"#690005","surface":"#0d1513","on-tertiary":"#472a00","surface-dim":"#0d1513","surface-bright":"#333b38","surface-container-lowest":"#08100e","on-surface":"#dce4e1","surface-container-highest":"#2e3634","outline":"#86948a","surface-container-high":"#232c29","error":"#ffb4ab","on-secondary":"#00354a","outline-variant":"#3c4a42","on-secondary-fixed":"#001e2c","on-secondary-container":"#00374d","surface-tint":"#4edea3","inverse-on-surface":"#2a3230","background":"#0d1513","secondary-container":"#00a6e0","on-primary":"#003824","on-background":"#dce4e1","on-tertiary-fixed":"#2a1700","error-container":"#93000a","on-primary-container":"#00422b","primary-container":"#10b981","tertiary":"#ffb95f"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Space Grotesk"],"display":["Space Grotesk"],"body":["Inter"],"label":["Public Sans"]},"fontSize":{}}}}</script></head><body class="bg-background font-body text-on-surface min-h-screen"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-5 flex items-center gap-3"><img alt="BioCluster Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCc4jI5LNTLKPhoashgFGfJUHf3R5hybQjAYdculi5RxPv9pyewtE79RfyXbjW0-HK5cpk8hPmFwXZmhY4DBHwwc4Q1V_vyUORYC8yM-hOxb6OZae4NXDxsGjU4Rm-8izO-N1jdya4SOgoljPdRVTrmkj5H5XhNM7YH-nvLdTcSL6g3l0Z7NvcivEcPyxdA7Pvc4j8ulhGCwipOtIDG_kSZQQQarVY9cJkDs9wIDtd4"/><div class="flex flex-col"><span class="font-headline font-bold text-base tracking-tight text-on-surface">BioCluster</span><span class="font-label text-[10px] uppercase tracking-wider text-primary">Telemetry OS</span></div></div><div class="px-3 mt-4"><nav class="space-y-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group bg-primary-container text-on-primary-container font-semibold" data-path="overview-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="flex-1">Overview Dashboard</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="clustering-studio" href="#"><span class="material-symbols-outlined text-[20px]">scatter_plot</span><span class="flex-1">Clustering Studio</span><span class="font-headline text-[11px] px-1.5 py-0.5 rounded bg-surface-container-high text-secondary">k=5</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="data-lakehouse" href="#"><span class="material-symbols-outlined text-[20px]">database</span><span class="flex-1">Data Lakehouse</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="anomaly-inspector" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span class="flex-1">Anomaly Inspector</span><span class="font-headline text-[10px] px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-medium">3 CR</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="exports" href="#"><span class="material-symbols-outlined text-[20px]">file_download</span><span class="flex-1">Exports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all group" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="flex-1">Settings</span></a></nav></div></div><div class="p-3 space-y-3"><div class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-label text-on-surface-variant uppercase tracking-wider">Engine Telemetry</span><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span></div><div class="flex items-center gap-1.5 text-xs text-primary font-medium"><span class="material-symbols-outlined text-[14px]">bolt</span><span class="truncate">DuckDB v1.1.0 • Connected</span></div><div class="text-[10px] text-on-surface-variant/80 flex justify-between"><span>Query Latency</span><span class="text-secondary font-mono">14.2ms</span></div></div><div class="pt-2 flex items-center justify-between px-2"><div class="flex items-center gap-2.5 min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="text-xs font-semibold text-on-surface truncate">Dr. A. Vance</span><span class="text-[10px] text-on-surface-variant truncate">Lead Ecologist</span></div></div><button class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-4"><img alt="BioCluster Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCc4jI5LNTLKPhoashgFGfJUHf3R5hybQjAYdculi5RxPv9pyewtE79RfyXbjW0-HK5cpk8hPmFwXZmhY4DBHwwc4Q1V_vyUORYC8yM-hOxb6OZae4NXDxsGjU4Rm-8izO-N1jdya4SOgoljPdRVTrmkj5H5XhNM7YH-nvLdTcSL6g3l0Z7NvcivEcPyxdA7Pvc4j8ulhGCwipOtIDG_kSZQQQarVY9cJkDs9wIDtd4"/><span class="font-headline font-bold text-sm tracking-wide text-on-surface uppercase">BioCluster Telemetry Console</span><div class="hidden md:flex items-center gap-2 ml-4 px-3 py-1 rounded-full bg-surface-container text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">layers</span><span>Active Sanctuary: Virunga-Kagera Transboundary</span></div></div><div class="flex items-center gap-4"><div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">search</span><span>Search telemetry coordinates, tag IDs...</span><kbd class="ml-3 text-[10px] px-1.5 py-0.5 rounded bg-surface-variant text-on-surface">⌘K</kbd></div><button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all relative" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-error"></span></button><button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[18px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- ==================== 1. STICKY SUB-BAR FILTER & PIPELINE CONTROLS ==================== -->
+<section class="sticky top-16 z-30 w-full bg-surface-container/95 backdrop-blur-md px-6 py-2.5 shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+<!-- Left Badges: Dataset & Model Status -->
+<div class="flex items-center gap-2.5 shrink-0">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-mono text-[11px]">
+<span class="material-symbols-outlined text-[15px] text-secondary">dataset</span>
+<span class="text-on-surface font-medium">wildlife_global_100k.parquet</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse ml-0.5"></span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-container/20 text-primary font-mono text-[11px] shadow-[0_0_12px_rgba(78,222,163,0.15)]">
+<span class="font-headline font-bold uppercase tracking-wider text-[10px]">K-Means</span>
+<span class="text-on-surface">k=5</span>
+<span class="text-on-surface-variant/50">•</span>
+<span>Silhouette: <span class="text-on-surface font-semibold">0.584</span></span>
+</div>
+</div>
+<!-- Center Filter Pills -->
+<div class="hidden xl:flex items-center gap-2 overflow-x-auto py-0.5">
+<div class="group relative flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-on-surface">
+<span class="text-[10px] uppercase font-label tracking-wider text-secondary">Region</span>
+<span class="font-medium text-on-surface text-[11px]">Global (7 Continents)</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-on-surface">
+<span class="text-[10px] uppercase font-label tracking-wider text-primary">Taxon</span>
+<span class="font-medium text-on-surface text-[11px]">Mammalia &amp; Aves</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-on-surface">
+<span class="text-[10px] uppercase font-label tracking-wider text-error">IUCN</span>
+<span class="font-medium text-on-surface text-[11px]">CR / EN / VU</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-on-surface">
+<span class="text-[10px] uppercase font-label tracking-wider text-tertiary">Habitat</span>
+<span class="font-medium text-on-surface text-[11px]">Trop. Moist &amp; Savanna</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant hover:text-on-surface">
+<span class="text-[10px] uppercase font-label tracking-wider text-on-surface-variant">Epoch</span>
+<span class="font-mono text-on-surface text-[11px]">2024-Q1 → 2024-Q3</span>
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+</div>
+</div>
+<!-- Right Controls: Engine latency, GPS safety fuzz switch, Export -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-mono text-[11px] text-secondary">
+<span class="material-symbols-outlined text-[14px] text-primary">bolt</span>
+<span>DuckDB: <strong class="text-on-surface">142ms</strong></span>
+</div>
+<!-- Safe Fuzzing Toggle -->
+<label class="flex items-center gap-2 cursor-pointer bg-surface-container-low px-2.5 py-1 rounded group select-none">
+<span class="material-symbols-outlined text-[14px] text-primary">shield</span>
+<span class="text-[11px] font-label text-on-surface-variant group-hover:text-on-surface">Safe Fuzzing (±0.05°)</span>
+<div class="w-7 h-4 bg-primary rounded-full relative flex items-center p-0.5">
+<div class="w-3 h-3 bg-surface-container-lowest rounded-full translate-x-3 transition-transform"></div>
+</div>
+</label>
+<!-- Export CTA -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-fixed text-on-primary font-headline font-semibold text-xs tracking-wide transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ==================== 2. 4-CARD KPI TELEMETRY STRIP ==================== -->
+<section class="px-6 pt-5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Total Observations -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-widest text-on-surface-variant">Total Observations</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary">+12.4% vs batch</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="text-3xl font-mono font-bold tracking-tight text-on-surface">124,850</div>
+<!-- Sparkline SVG -->
+<div class="w-24 h-8 shrink-0">
+<svg class="w-full h-full stroke-primary fill-none" stroke-linecap="round" stroke-width="2" viewbox="0 0 100 32">
+<path d="M0,24 Q15,22 25,18 T50,15 T75,9 T100,4"></path>
+<path class="fill-primary/10 stroke-none" d="M0,24 Q15,22 25,18 T50,15 T75,9 T100,4 L100,32 L0,32 Z"></path>
+</svg>
+</div>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-[13px] text-secondary">verified</span>
+<span>99.98% Geolocation Integrity Check</span>
+</div>
+</div>
+<!-- Card 2: Active Clusters -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-widest text-on-surface-variant">Active Clusters</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-secondary/10 text-secondary">k=5 optimal</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="text-3xl font-mono font-bold tracking-tight text-primary">5 <span class="text-sm font-normal text-on-surface-variant">strata</span></div>
+<div class="flex -space-x-1">
+<span class="w-3.5 h-3.5 rounded-full bg-primary inline-block"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-secondary inline-block"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-error inline-block"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary inline-block"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-fixed inline-block"></span>
+</div>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant font-mono truncate">
+          MiniBatch K-Means (k-means++, n_iter=300)
+        </div>
+</div>
+<!-- Card 3: Silhouette Score -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-widest text-on-surface-variant">Silhouette Score</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-secondary-container/20 text-secondary">Peak Validated</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="text-3xl font-mono font-bold tracking-tight text-secondary">0.584</div>
+<div class="text-right">
+<div class="text-[10px] font-label uppercase text-on-surface-variant">Calinski-Harabasz</div>
+<div class="text-xs font-mono font-semibold text-on-surface">1,842.1</div>
+</div>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant flex items-center justify-between font-mono">
+<span>Davies-Bouldin: <strong class="text-on-surface">0.68</strong></span>
+<span class="text-primary font-medium">Clear Separability</span>
+</div>
+</div>
+<!-- Card 4: Flagged Anomalies -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-label uppercase tracking-widest text-error">Flagged p95 Anomalies</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-error-container text-on-error-container font-semibold animate-pulse">Critical</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="text-3xl font-mono font-bold tracking-tight text-error">6,242</div>
+<span class="text-xs font-mono px-2 py-0.5 rounded bg-error/10 text-error font-medium">5.00% outlier rate</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant font-mono truncate">
+          Centroid Euclidean &gt; 3.2σ • Poaching / Range Shift
+        </div>
+</div>
+</div>
+</section>
+<!-- ==================== 3. MAIN SPLIT ANALYTICAL CANVAS (60% / 40%) ==================== -->
+<section class="px-6 pt-5 pb-6">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+<!-- LEFT 60% (7 cols xl): Interactive Dark WebGL Geospatial Hotspot Map Card -->
+<div class="xl:col-span-7 bg-surface-container rounded-2xl p-4 flex flex-col shadow-lg relative overflow-hidden min-h-[660px]">
+<!-- Map Card Header -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</div>
+<div>
+<h2 class="text-sm font-headline font-bold text-on-surface tracking-tight">Global Wildlife Geospatial Distribution &amp; Cluster Hotspots</h2>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant font-mono">
+<span class="text-secondary">WGS84 / EPSG:4326</span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-on-surface">11.6854° N, 76.1320° E (Nilgiris Biosphere)</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Top-right Map Layer Switcher -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg text-[11px] font-label">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-semibold shadow-sm transition-all" type="button">Scatter</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" type="button">Hexbin</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" type="button">Migration Arcs</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" type="button">PA/KBA Reserves</button>
+</div>
+</div>
+<!-- Simulated WebGL Map Viewport Container -->
+<div class="relative w-full flex-1 rounded-xl bg-surface-container-lowest overflow-hidden flex items-center justify-center min-h-[560px]">
+<!-- Background Deep Terrain & Graticule Vector Visual -->
+<svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="graticule" patternunits="userSpaceOnUse" width="40">
+<path class="text-surface-variant/40" d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+<radialgradient cx="50%" cy="50%" id="hotspotGlowCrimson" r="50%">
+<stop offset="0%" stop-color="#F43F5E" stop-opacity="0.6"></stop>
+<stop offset="60%" stop-color="#F43F5E" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#F43F5E" stop-opacity="0"></stop>
+</radialgradient>
+<radialgradient cx="50%" cy="50%" id="hotspotGlowEmerald" r="50%">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.5"></stop>
+<stop offset="70%" stop-color="#4edea3" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0"></stop>
+</radialgradient>
+<radialgradient cx="50%" cy="50%" id="hotspotGlowCyan" r="50%">
+<stop offset="0%" stop-color="#7bd0ff" stop-opacity="0.5"></stop>
+<stop offset="80%" stop-color="#7bd0ff" stop-opacity="0.05"></stop>
+<stop offset="100%" stop-color="#7bd0ff" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="url(#graticule)" height="100%" width="100%"></rect>
+<!-- Abstract World Landmass Contours -->
+<!-- South America & Amazon -->
+<path class="fill-surface-variant/20 stroke-surface-variant/30" d="M 170,220 C 190,200 230,220 250,260 C 270,300 260,370 230,420 C 200,470 190,430 180,360 Z" stroke-width="1"></path>
+<!-- Africa -->
+<path class="fill-surface-variant/20 stroke-surface-variant/30" d="M 390,200 C 450,190 490,220 500,280 C 510,340 480,410 440,430 C 400,450 380,380 370,300 C 360,250 370,210 390,200 Z" stroke-width="1"></path>
+<!-- Eurasia & South/SE Asia -->
+<path class="fill-surface-variant/20 stroke-surface-variant/30" d="M 420,130 C 480,100 580,90 680,110 C 720,150 780,180 820,230 C 800,270 730,270 690,280 C 650,300 620,330 600,320 C 580,300 560,230 520,210 C 470,200 440,160 420,130 Z" stroke-width="1"></path>
+<!-- Indian Subcontinent Peninsula projection -->
+<path class="fill-surface-variant/25 stroke-surface-variant/40" d="M 580,240 L 630,245 L 610,310 L 590,320 Z" stroke-width="1"></path>
+<!-- Sundaland Archipelago -->
+<ellipse class="fill-surface-variant/20" cx="690" cy="330" rx="30" ry="15"></ellipse>
+<ellipse class="fill-surface-variant/20" cx="730" cy="360" rx="40" ry="18"></ellipse>
+</svg>
+<!-- Hotspot Glow Aura Rings -->
+<div class="absolute top-[48%] left-[64%] -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(244,63,94,0.35) 0%, rgba(244,63,94,0.08) 50%, transparent 70%);"></div>
+<div class="absolute top-[44%] left-[45%] -translate-x-1/2 -translate-y-1/2 w-52 h-52 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(123,208,255,0.25) 0%, rgba(123,208,255,0.05) 55%, transparent 75%);"></div>
+<div class="absolute top-[52%] left-[73%] -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(78,222,163,0.3) 0%, rgba(78,222,163,0.05) 60%, transparent 80%);"></div>
+<div class="absolute top-[43%] left-[23%] -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(255,185,95,0.25) 0%, transparent 70%);"></div>
+<div class="absolute top-[58%] left-[25%] -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%);"></div>
+<!-- Scatter Telemetry Clusters (Dynamic SVG Plot Elements) -->
+<svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<!-- Cluster 3: Amazonian Canopy Corridor (Amber #F59E0B) -->
+<g class="fill-tertiary opacity-85">
+<circle cx="210" cy="245" r="2.5"></circle>
+<circle cx="218" cy="235" r="3"></circle>
+<circle cx="225" cy="250" r="2"></circle>
+<circle cx="230" cy="240" r="4"></circle>
+<circle cx="240" cy="260" r="3"></circle>
+<circle cx="248" cy="248" r="2.5"></circle>
+<circle cx="235" cy="270" r="3.5"></circle>
+<circle cx="220" cy="265" r="2"></circle>
+</g>
+<!-- Cluster 4: Pantanal Wetland Migrations (Violet #A78BFA) -->
+<g class="opacity-80" fill="#A78BFA">
+<circle cx="245" cy="340" r="3"></circle>
+<circle cx="252" cy="355" r="2.5"></circle>
+<circle cx="260" cy="348" r="4"></circle>
+<circle cx="268" cy="365" r="3"></circle>
+<circle cx="255" cy="375" r="2"></circle>
+<circle cx="240" cy="360" r="3.5"></circle>
+</g>
+<!-- Cluster 1: East African Savanna (Cyan #38BDF8) -->
+<g class="fill-secondary opacity-90">
+<circle cx="445" cy="275" r="3"></circle>
+<circle cx="452" cy="265" r="3.5"></circle>
+<circle cx="460" cy="285" r="4"></circle>
+<circle cx="465" cy="295" r="3"></circle>
+<circle cx="470" cy="270" r="2.5"></circle>
+<circle cx="458" cy="310" r="3.5"></circle>
+<circle cx="450" cy="325" r="2"></circle>
+<circle cx="475" cy="318" r="3"></circle>
+</g>
+<!-- Cluster 0: Sundarbans & Indo-Malayan (Emerald #10B981) -->
+<g class="fill-primary opacity-90">
+<circle cx="680" cy="265" r="3.5"></circle>
+<circle cx="690" cy="275" r="4"></circle>
+<circle cx="705" cy="285" r="3"></circle>
+<circle cx="715" cy="310" r="3.5"></circle>
+<circle cx="725" cy="325" r="2.5"></circle>
+<circle cx="740" cy="345" r="4"></circle>
+<circle cx="750" cy="335" r="3"></circle>
+</g>
+<!-- Cluster 2: Western Ghats Critical Zone (Crimson #F43F5E) -->
+<g class="fill-error opacity-95">
+<circle cx="602" cy="288" r="3"></circle>
+<circle cx="606" cy="295" r="4"></circle>
+<circle cx="612" cy="292" r="3.5"></circle>
+<circle cx="616" cy="304" r="3"></circle>
+<circle cx="610" cy="312" r="4"></circle>
+<circle cx="604" cy="318" r="3"></circle>
+<circle cx="614" cy="324" r="3.5"></circle>
+<circle cx="608" cy="330" r="2.5"></circle>
+</g>
+<!-- Inter-cluster corridor trajectory lines -->
+<path class="opacity-40" d="M 460,285 Q 530,280 606,295" fill="none" stroke="#7bd0ff" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<path class="opacity-50" d="M 612,292 Q 650,270 690,275" fill="none" stroke="#4edea3" stroke-dasharray="3 3" stroke-width="1.5"></path>
+</svg>
+<!-- Interactive Active Pin: Western Ghats Bengal Tiger (Center Focus) -->
+<div class="absolute top-[49%] left-[62%] -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto">
+<!-- Pulsing outer ring -->
+<div class="absolute -inset-4 rounded-full border-2 border-error animate-ping opacity-60"></div>
+<div class="w-6 h-6 rounded-full bg-error flex items-center justify-center shadow-[0_0_16px_rgba(244,63,94,0.9)] cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-on-error">crisis_alert</span>
+</div>
+<!-- Pin Popover / Hover Card -->
+<div class="absolute left-8 -top-24 w-80 bg-surface-container/95 backdrop-blur-xl p-3.5 rounded-xl shadow-2xl z-30 pointer-events-auto">
+<div class="flex items-start justify-between gap-2 border-b border-outline-variant/30 pb-2 mb-2">
+<div>
+<div class="text-[10px] font-mono text-error uppercase tracking-wider font-semibold">Cluster 2 • Western Ghats Critical</div>
+<div class="font-headline font-bold text-sm text-on-surface">Panthera tigris tigris</div>
+<div class="text-[11px] text-on-surface-variant italic">Royal Bengal Tiger</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono text-[10px] font-bold">EN</span>
+</div>
+<!-- Telemetry Metadata List -->
+<div class="grid grid-cols-2 gap-2 text-[10px] font-mono mb-2">
+<div class="bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant block">Tag ID</span>
+<span class="text-on-surface font-semibold">#IN-WG-8842</span>
+</div>
+<div class="bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant block">Battery • Temp</span>
+<span class="text-primary font-semibold">89% • 28.4°C</span>
+</div>
+<div class="bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant block">Velocity</span>
+<span class="text-secondary font-semibold">2.8 km/h NW</span>
+</div>
+<div class="bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant block">Latency</span>
+<span class="text-on-surface">4m 12s ago</span>
+</div>
+</div>
+<!-- Warning Pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-error/15 text-error text-[10px] font-mono leading-tight">
+<span class="material-symbols-outlined text-[14px] shrink-0">warning</span>
+<span>Proximity alert: 1.4km from unprotected tea estate buffer</span>
+</div>
+</div>
+</div>
+<!-- Floating Left Map Tools Dock -->
+<div class="absolute left-3 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 bg-surface-container/90 backdrop-blur-md p-1.5 rounded-xl shadow-lg z-20">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm" title="Pan Map" type="button">
+<span class="material-symbols-outlined text-[18px]">drag_pan</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Lasso Spatial Select" type="button">
+<span class="material-symbols-outlined text-[18px]">gesture</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Bounding Box Filter" type="button">
+<span class="material-symbols-outlined text-[18px]">crop_square</span>
+</button>
+<div class="h-px bg-surface-variant my-0.5"></div>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Zoom In" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Zoom Out" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Reset View" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+<!-- Bottom Floating Map Legend -->
+<div class="absolute bottom-3 left-3 right-3 bg-surface-container-low/90 backdrop-blur-md px-3.5 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono z-20">
+<div class="flex flex-wrap items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-on-surface">C0: Sundarbans (31.4k)</span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span><span class="text-on-surface">C1: East African Savanna (28.2k)</span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-error"></span><span class="text-error font-semibold">C2: Western Ghats (18.4k CR)</span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span><span class="text-on-surface">C3: Amazonian (24.1k)</span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background-color: #A78BFA;"></span><span class="text-on-surface">C4: Pantanal (22.7k)</span></span>
+</div>
+<div class="text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">tune</span>
+<span>K-Means Centroid Convergence: Δ &lt; 0.0001</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT 40% (5 cols xl): Two Stacked Analytical Visualizations -->
+<div class="xl:col-span-5 flex flex-col gap-5">
+<!-- CARD 1: 2D UMAP Feature Manifold (k=5) -->
+<div class="bg-surface-container rounded-2xl p-4 shadow-lg flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-sm font-headline font-bold text-on-surface">2D UMAP Feature Manifold (k=5)</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container-high text-secondary">Perplexity: 30</span>
+</div>
+<p class="text-[11px] text-on-surface-variant font-mono">Normalized Biosignals • Sighting Frequency vs Range Velocity</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded bg-surface-container-high text-primary hover:text-on-surface text-[11px] flex items-center gap-1 font-mono" title="Centroid Markers" type="button">
+<span class="material-symbols-outlined text-[14px]">stars</span>
+<span>Centroids</span>
+</button>
+</div>
+</div>
+<!-- UMAP Manifold Scatter Plot SVG Graphic -->
+<div class="w-full h-56 bg-surface-container-lowest rounded-xl relative overflow-hidden flex items-center justify-center p-2">
+<svg class="w-full h-full" viewbox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="20" id="umapGrid" patternunits="userSpaceOnUse" width="20">
+<path class="text-surface-variant/30" d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#umapGrid)" height="100%" width="100%"></rect>
+<!-- Cluster 0 Cluster Cloud (Emerald) -->
+<g class="fill-primary opacity-70">
+<!-- Density Hull Outline -->
+<path class="fill-primary/10 stroke-primary/30" d="M 50,40 Q 90,30 110,60 T 90,110 T 40,80 Z" stroke-width="1"></path>
+<circle cx="65" cy="55" r="2.5"></circle>
+<circle cx="75" cy="45" r="3"></circle>
+<circle cx="85" cy="65" r="2"></circle>
+<circle cx="55" cy="70" r="3.5"></circle>
+<circle cx="95" cy="50" r="2"></circle>
+<circle cx="70" cy="85" r="3"></circle>
+<circle cx="88" cy="80" r="2.5"></circle>
+<circle cx="60" cy="95" r="2"></circle>
+</g>
+<!-- Centroid Star C0 -->
+<path class="fill-primary stroke-surface-container-lowest" d="M 75,65 L 77,71 L 83,71 L 78,75 L 80,81 L 75,77 L 70,81 L 72,75 L 67,71 L 73,71 Z" stroke-width="1"></path>
+<!-- Cluster 1 Cluster Cloud (Cyan) -->
+<g class="fill-secondary opacity-70">
+<path class="fill-secondary/10 stroke-secondary/30" d="M 140,110 Q 180,95 210,120 T 190,170 T 130,150 Z" stroke-width="1"></path>
+<circle cx="155" cy="125" r="3"></circle>
+<circle cx="170" cy="115" r="2.5"></circle>
+<circle cx="185" cy="130" r="3.5"></circle>
+<circle cx="160" cy="145" r="2"></circle>
+<circle cx="175" cy="155" r="3"></circle>
+<circle cx="195" cy="140" r="2.5"></circle>
+<circle cx="145" cy="135" r="3"></circle>
+</g>
+<!-- Centroid Star C1 -->
+<path class="fill-secondary stroke-surface-container-lowest" d="M 170,135 L 172,141 L 178,141 L 173,145 L 175,151 L 170,147 L 165,151 L 167,145 L 162,141 L 168,141 Z" stroke-width="1"></path>
+<!-- Cluster 2 Critical Outlier Cloud (Crimson) -->
+<g class="fill-error opacity-90">
+<path class="fill-error/15 stroke-error/40" d="M 280,25 Q 340,15 365,50 T 330,95 T 265,65 Z" stroke-width="1"></path>
+<circle cx="295" cy="40" r="3.5"></circle>
+<circle cx="315" cy="35" r="3"></circle>
+<circle cx="335" cy="50" r="4"></circle>
+<circle cx="305" cy="65" r="3"></circle>
+<circle cx="325" cy="70" r="3.5"></circle>
+<circle cx="350" cy="60" r="2.5"></circle>
+<circle cx="280" cy="55" r="3"></circle>
+<!-- Flagged extreme outlier -->
+<circle class="fill-error stroke-on-error animate-pulse" cx="375" cy="30" r="5" stroke-width="1.5"></circle>
+</g>
+<!-- Centroid Star C2 -->
+<path class="fill-error stroke-surface-container-lowest" d="M 315,55 L 317,61 L 323,61 L 318,65 L 320,71 L 315,67 L 310,71 L 312,65 L 307,61 L 313,61 Z" stroke-width="1"></path>
+<!-- Cluster 3 (Amber) -->
+<g class="fill-tertiary opacity-75">
+<path class="fill-tertiary/10 stroke-tertiary/30" d="M 260,130 Q 310,120 330,150 T 300,195 T 240,175 Z" stroke-width="1"></path>
+<circle cx="270" cy="145" r="2.5"></circle>
+<circle cx="285" cy="140" r="3"></circle>
+<circle cx="295" cy="160" r="3.5"></circle>
+<circle cx="265" cy="170" r="2"></circle>
+<circle cx="310" cy="165" r="3"></circle>
+</g>
+<!-- Centroid Star C3 -->
+<path class="fill-tertiary stroke-surface-container-lowest" d="M 285,155 L 287,161 L 293,161 L 288,165 L 290,171 L 285,167 L 280,171 L 282,165 L 277,161 L 283,161 Z" stroke-width="1"></path>
+<!-- Cluster 4 (Violet) -->
+<g class="opacity-75" fill="#A78BFA">
+<path class="fill-[#A78BFA]/10 stroke-[#A78BFA]/30" d="M 50,150 Q 90,140 105,170 T 80,205 T 35,185 Z" stroke-width="1"></path>
+<circle cx="60" cy="165" r="3"></circle>
+<circle cx="75" cy="160" r="2.5"></circle>
+<circle cx="85" cy="180" r="3.5"></circle>
+<circle cx="50" cy="185" r="2"></circle>
+<circle cx="70" cy="195" r="3"></circle>
+</g>
+<!-- Centroid Star C4 -->
+<path d="M 70,175 L 72,181 L 78,181 L 73,185 L 75,191 L 70,187 L 65,191 L 67,185 L 62,181 L 68,181 Z" fill="#A78BFA" stroke="#08100e" stroke-width="1"></path>
+<!-- Axis lines -->
+<line class="text-surface-variant/40" stroke="currentColor" stroke-width="1" x1="20" x2="380" y1="205" y2="205"></line>
+<line class="text-surface-variant/40" stroke="currentColor" stroke-width="1" x1="20" x2="20" y1="15" y2="205"></line>
+<text class="fill-on-surface-variant text-[9px] font-mono" x="350" y="217">UMAP-1</text>
+<text class="fill-on-surface-variant text-[9px] font-mono" transform="rotate(-90 20,25)" x="5" y="25">UMAP-2</text>
+</svg>
+</div>
+<div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-on-surface-variant">
+<span>Dimensions: [D0: Spatial, D1: Velocity, D2: NDVI, D3: Density]</span>
+<span class="text-primary font-medium">94.8% Variance Preserved</span>
+</div>
+</div>
+<!-- CARD 2: 5-Axis Cluster Centroid Radar Profile -->
+<div class="bg-surface-container rounded-2xl p-4 shadow-lg flex flex-col">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<div>
+<h3 class="text-sm font-headline font-bold text-on-surface">Cluster Morphometry &amp; Risk Radar</h3>
+<p class="text-[11px] text-on-surface-variant font-mono">5 Centroid Dimensions Compared to Baseline</p>
+</div>
+<!-- Cluster Select Chips -->
+<div class="flex items-center gap-1 text-[10px] font-mono">
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface" type="button">C0</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface" type="button">C1</button>
+<button class="px-2 py-0.5 rounded bg-error text-on-error font-bold shadow-sm" type="button">C2 Active</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface" type="button">C3</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface" type="button">C4</button>
+</div>
+</div>
+<!-- Radar Chart Visual SVG -->
+<div class="w-full h-56 bg-surface-container-lowest rounded-xl relative flex items-center justify-center p-2">
+<svg class="w-full h-full" viewbox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+<!-- Concentric Pentagons (Grid) -->
+<polygon class="text-surface-variant/40" fill="none" points="160,30 240,75 210,165 110,165 80,75" stroke="currentColor" stroke-width="0.75"></polygon>
+<polygon class="text-surface-variant/30" fill="none" points="160,55 215,85 195,145 125,145 105,85" stroke="currentColor" stroke-width="0.75"></polygon>
+<polygon class="text-surface-variant/20" fill="none" points="160,80 190,95 180,125 140,125 130,95" stroke="currentColor" stroke-width="0.75"></polygon>
+<!-- 5 Axis Spoke Lines -->
+<line class="text-surface-variant/40" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.75" x1="160" x2="160" y1="110" y2="25"></line>
+<line class="text-surface-variant/40" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.75" x1="160" x2="245" y1="110" y2="72"></line>
+<line class="text-surface-variant/40" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.75" x1="160" x2="215" y1="110" y2="170"></line>
+<line class="text-surface-variant/40" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.75" x1="160" x2="105" y1="110" y2="170"></line>
+<line class="text-surface-variant/40" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.75" x1="160" x2="75" y1="110" y2="72"></line>
+<!-- Cluster 0 Benchmark Profile (Emerald) -->
+<polygon fill="rgba(78,222,163,0.12)" points="160,50 205,88 185,135 128,140 108,82" stroke="#4edea3" stroke-width="1.5"></polygon>
+<!-- Cluster 2 Critical Profile (Crimson #F43F5E) - High threat, low habitat quality -->
+<polygon fill="rgba(244,63,94,0.3)" points="160,32 238,78 170,120 135,135 88,78" stroke="#F43F5E" stroke-width="2.5"></polygon>
+<circle class="fill-error" cx="160" cy="32" r="3"></circle>
+<circle class="fill-error" cx="238" cy="78" r="3"></circle>
+<circle class="fill-error" cx="170" cy="120" r="3"></circle>
+<circle class="fill-error" cx="135" cy="135" r="3"></circle>
+<circle class="fill-error" cx="88" cy="78" r="3"></circle>
+<!-- Axis Labels -->
+<text class="fill-error font-headline text-[10px] font-bold" text-anchor="middle" x="160" y="18">Threat Score (94)</text>
+<text class="fill-on-surface-variant font-mono text-[9px]" x="250" y="75">Sighting Freq (81)</text>
+<text class="fill-on-surface-variant font-mono text-[9px]" x="215" y="182">Migration Span (42)</text>
+<text class="fill-on-surface-variant font-mono text-[9px]" x="45" y="182">Habitat Quality (29)</text>
+<text class="fill-on-surface-variant font-mono text-[9px]" x="15" y="75">Pop Density (65)</text>
+</svg>
+</div>
+<div class="mt-2.5 flex items-center justify-between text-[11px] font-mono">
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">dangerous</span>
+<span>Extreme Anthropogenic Threat Index</span>
+</span>
+<span class="text-on-surface-variant">Baseline: 42.1/100</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 4. BOTTOM PANEL: ANOMALY OBSERVATIONS & DOSSIER ==================== -->
+<section class="px-6 pb-8">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+<!-- LEFT 65% (8 cols xl): Virtualized Anomaly Observations Table -->
+<div class="xl:col-span-8 bg-surface-container rounded-2xl p-4 shadow-lg flex flex-col">
+<!-- Table Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+</div>
+<div>
+<h3 class="text-sm font-headline font-bold text-on-surface">Telemetry Outlier Queue</h3>
+<p class="text-[11px] text-on-surface-variant font-mono">Flagged Observations Exceeding Centroid Mahalanobis Distance &gt; 3.0σ</p>
+</div>
+</div>
+<!-- Controls: Search & Toggles -->
+<div class="flex flex-wrap items-center gap-2">
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">search</span>
+<input class="bg-transparent border-none text-xs text-on-surface focus:outline-none w-36 placeholder:text-on-surface-variant/50 font-mono" placeholder="Filter Tag, Species..." type="text"/>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded bg-error-container text-on-error-container text-[11px] font-mono font-medium">
+<span class="material-symbols-outlined text-[12px]">filter_alt</span>
+<span>p95 Outliers</span>
+</div>
+<span class="text-[11px] font-mono text-on-surface-variant">1-5 of 6,242</span>
+</div>
+</div>
+<!-- High-density Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="bg-surface-container-low text-[10px] uppercase font-label tracking-wider text-on-surface-variant">
+<th class="py-2.5 px-3 rounded-l">Obs ID</th>
+<th class="py-2.5 px-3">Species &amp; Taxon</th>
+<th class="py-2.5 px-3">Cluster</th>
+<th class="py-2.5 px-3">Mahalanobis Dist</th>
+<th class="py-2.5 px-3">Anomaly Reason</th>
+<th class="py-2.5 px-3">IUCN Status</th>
+<th class="py-2.5 px-3 rounded-r text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 font-mono">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3 px-3 text-secondary font-semibold">#OBS-99214</td>
+<td class="py-3 px-3">
+<div class="font-headline font-semibold text-on-surface">Panthera tigris</div>
+<div class="text-[10px] text-on-surface-variant">Bengal Tiger • Mammalia</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-error/15 text-error text-[11px] font-bold">C2: Critical</span>
+</td>
+<td class="py-3 px-3 text-error font-bold text-[13px]">4.82σ</td>
+<td class="py-3 px-3 text-on-surface text-[11px] font-body max-w-xs">Extreme speed spike (38 km/h nocturnal) outside reserve boundary</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-bold text-[10px]">EN</span>
+</td>
+<td class="py-3 px-3 text-right font-sans">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-all text-[11px] font-medium" type="button">Inspect</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3 px-3 text-secondary font-semibold">#OBS-88412</td>
+<td class="py-3 px-3">
+<div class="font-headline font-semibold text-on-surface">Loxodonta africana</div>
+<div class="text-[10px] text-on-surface-variant">Savanna Elephant • Mammalia</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary text-[11px]">C1: Savanna</span>
+</td>
+<td class="py-3 px-3 text-error font-bold text-[13px]">4.19σ</td>
+<td class="py-3 px-3 text-on-surface text-[11px] font-body max-w-xs">Boundary breach into railway corridor; static geofence alert</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-bold text-[10px]">EN</span>
+</td>
+<td class="py-3 px-3 text-right font-sans">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-all text-[11px] font-medium" type="button">Inspect</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3 px-3 text-secondary font-semibold">#OBS-77309</td>
+<td class="py-3 px-3">
+<div class="font-headline font-semibold text-on-surface">Diceros bicornis</div>
+<div class="text-[10px] text-on-surface-variant">Black Rhinoceros • Mammalia</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary text-[11px]">C1: Savanna</span>
+</td>
+<td class="py-3 px-3 text-error font-bold text-[13px]">3.95σ</td>
+<td class="py-3 px-3 text-on-surface text-[11px] font-body max-w-xs">Collar telemetry transmitter geo-drift; suspected poacher decoy</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold text-[10px]">CR</span>
+</td>
+<td class="py-3 px-3 text-right font-sans">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-all text-[11px] font-medium" type="button">Inspect</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3 px-3 text-secondary font-semibold">#OBS-64201</td>
+<td class="py-3 px-3">
+<div class="font-headline font-semibold text-on-surface">Pongo pygmaeus</div>
+<div class="text-[10px] text-on-surface-variant">Bornean Orangutan • Mammalia</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-primary/15 text-primary text-[11px]">C0: Indo-Malayan</span>
+</td>
+<td class="py-3 px-3 text-tertiary font-bold text-[13px]">3.74σ</td>
+<td class="py-3 px-3 text-on-surface text-[11px] font-body max-w-xs">Complete canopy avoidance detected; clear-cut palm concession</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold text-[10px]">CR</span>
+</td>
+<td class="py-3 px-3 text-right font-sans">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-all text-[11px] font-medium" type="button">Inspect</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/60 transition-colors group">
+<td class="py-3 px-3 text-secondary font-semibold">#OBS-52119</td>
+<td class="py-3 px-3">
+<div class="font-headline font-semibold text-on-surface">Harpia harpyja</div>
+<div class="text-[10px] text-on-surface-variant">Harpy Eagle • Aves</div>
+</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary text-[11px]">C3: Amazonian</span>
+</td>
+<td class="py-3 px-3 text-tertiary font-bold text-[13px]">3.51σ</td>
+<td class="py-3 px-3 text-on-surface text-[11px] font-body max-w-xs">Flight ceiling &lt;15m continuous for 6h; suspected entanglement</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-bold text-[10px]">VU</span>
+</td>
+<td class="py-3 px-3 text-right font-sans">
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-all text-[11px] font-medium" type="button">Inspect</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- RIGHT 35% (4 cols xl): Cluster 2 Dossier Inspector Card -->
+<div class="xl:col-span-4 bg-surface-container rounded-2xl p-4 shadow-lg flex flex-col">
+<!-- Dossier Header -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3 mb-3">
+<div>
+<span class="text-[10px] font-mono text-error font-bold uppercase tracking-wider">Cluster 2 Incident Dossier</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Critical Poaching &amp; Fragmentation</h3>
+</div>
+<span class="px-2 py-1 rounded bg-error text-on-error font-mono text-[10px] font-bold tracking-wider">SEVERITY: CRITICAL</span>
+</div>
+<!-- Photographic Habitat Context (Placeholder) -->
+<div class="w-full h-32 rounded-xl overflow-hidden mb-3 relative group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dense emerald tropical rainforest canopy of Western Ghats shrouded in morning mist with sun rays piercing through foliage, dramatic moody scientific wildlife photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaZNpcM2aLMv8-UL4pRb-1gHP9lLCmtHi1omB1mLqCW7qSIiOOYaMdNsc4rnwKblo-Cos755U0lc7ISErBDSXcittgQKg2et53dTN2VUf9OL-Rs5_h4eZKC11AEeDL2L2Zrj9BdxJxRKUlDgmFEyqZgRNRHYpfKnhzUxbuRBmMYLAhidcs36KbcJgf9YGu3uKBl_uNFpxFX3PMvc9ao1zCeQ-oP2NiC7NXdydSzKsxMAzjVCsCiSXs8gHY9rFBhss"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] font-mono text-on-surface">
+<span class="bg-surface-container-lowest/80 px-2 py-0.5 rounded backdrop-blur">Nilgiri Biosphere Core</span>
+<span class="text-error font-bold">Deforestation Alert Active</span>
+</div>
+</div>
+<!-- Metric Grid -->
+<div class="grid grid-cols-2 gap-2 font-mono text-xs mb-4">
+<div class="bg-surface-container-low p-2.5 rounded-lg">
+<div class="text-[10px] uppercase text-on-surface-variant font-label">Total Observations</div>
+<div class="text-base font-bold text-on-surface mt-0.5">18,410</div>
+<div class="text-[10px] text-secondary">14.7% of global dataset</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg">
+<div class="text-[10px] uppercase text-on-surface-variant font-label">Species At Risk</div>
+<div class="text-base font-bold text-error mt-0.5">14 CR/EN</div>
+<div class="text-[10px] text-on-surface-variant">Includes Tiger, Asian Elephant</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg">
+<div class="text-[10px] uppercase text-on-surface-variant font-label">Mean Habitat Loss</div>
+<div class="text-base font-bold text-error mt-0.5">-24.8% YoY</div>
+<div class="text-[10px] text-on-surface-variant">NDVI Drop from 0.82 → 0.61</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg">
+<div class="text-[10px] uppercase text-on-surface-variant font-label">Conflict Index</div>
+<div class="text-base font-bold text-error mt-0.5">88.2 / 100</div>
+<div class="text-[10px] text-tertiary">High Human Encroachment</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 mt-auto">
+<button class="w-full py-2 px-3 rounded-lg bg-error hover:bg-error/90 text-on-error font-headline font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[16px]">local_police</span>
+<span>Dispatch Quick Response Ranger Patrol</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-2.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface text-xs font-medium flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[15px] text-secondary">polyline</span>
+<span>Export GeoJSON</span>
+</button>
+<button class="py-2 px-2.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface text-xs font-medium flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">autorenew</span>
+<span>Re-fit k-Means</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main></div></body></html>

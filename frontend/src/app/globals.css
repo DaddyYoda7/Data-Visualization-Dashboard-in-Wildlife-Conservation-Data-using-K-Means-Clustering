@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --bg-sidebar: #12110f;
+  --bg-canopy: #161513;
+  --bg-surface: #1c1a18;
+  --bg-surface-high: #262421;
+  --border-hairline: rgba(233, 233, 215, 0.08);
+  --border-strong: rgba(233, 233, 215, 0.16);
+  --text-linen: #e9e9d7;
+  --text-secondary: #b5b2a6;
+  --text-muted: #8a847a;
+  --accent-jaffa: #ea8c42;
+  --accent-olivine: #a3bd7a;
+  --accent-yellow-metal: #6c6139;
+  --accent-lagoon: #4ea89b;
+  --accent-coral: #e05a47;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canopy);
+    color: var(--text-linen);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-headline {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-mono-telemetry {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(233, 233, 215, 0.14);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(233, 233, 215, 0.24);
+}
