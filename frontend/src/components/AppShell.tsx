@@ -101,8 +101,8 @@ export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellP
           </div>
 
           <div className="px-2.5 py-2 text-xs text-[#8A847A]">
-            <div className="text-[#B5B2A6] font-medium">GBIF Open Occurrence</div>
-            <div>Course 24BEAML502 · Team 1</div>
+            <div className="text-[#B5B2A6] font-medium">GBIF Occurrence · IUCN v1</div>
+            <div className="font-mono-telemetry text-[11px]">ZSTD Parquet · WGS84</div>
           </div>
         </div>
       </aside>

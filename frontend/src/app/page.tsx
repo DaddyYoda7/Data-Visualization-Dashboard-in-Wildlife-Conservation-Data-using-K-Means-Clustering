@@ -331,9 +331,13 @@ export default function LandingPage() {
       </section>
 
       <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-6 px-6 text-xs text-[#8A847A]">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span>BioCluster Wildlife Observatory · Course 24BEAML502 Team 1</span>
-          <span className="font-mono-telemetry">Data source: GBIF Open Occurrence API</span>
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <span>
+            BioCluster Ecological Telemetry Platform · Spatial K-Means &amp; Outlier Analytics
+          </span>
+          <span className="font-mono-telemetry text-[#B5B2A6]">
+            Polars · DuckDB · ZSTD Parquet · Scikit-learn · UMAP · MapLibre GL
+          </span>
         </div>
       </footer>
     </div>
