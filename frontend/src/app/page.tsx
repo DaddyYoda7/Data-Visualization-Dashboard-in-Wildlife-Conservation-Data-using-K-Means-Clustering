@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Database, Globe2, SlidersHorizontal } from "lucide-react";
 import React from "react";
 import { BioClusterLogo } from "@/components/BioClusterLogo";
-import { fetchDatasets, fetchRuns } from "@/lib/api-client";
+import { fetchDatasets } from "@/lib/api-client";
 
 const BIOME_SHOWCASE = [
   {
@@ -64,19 +64,13 @@ export default function LandingPage() {
     queryFn: fetchDatasets,
     retry: false,
   });
-  const { data: runs } = useQuery({
-    queryKey: ["runs"],
-    queryFn: () => fetchRuns(),
-    retry: false,
-  });
 
   const latestDs = datasets?.[0];
-  const latestRun = runs?.[0];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#161513] text-[#E9E9D7]">
-      {/* Quiet Translucent Navigation */}
-      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[#161513]/85 backdrop-blur-md border-b border-[#E9E9D7]/[0.08]">
+      {/* Fixed Top Navigation */}
+      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-[#161513] border-b border-[#E9E9D7]/10 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.65)]">
         <div className="max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <BioClusterLogo className="h-7 w-7" />
@@ -88,7 +82,7 @@ export default function LandingPage() {
           <nav className="hidden md:flex items-center gap-7 text-sm">
             <a
               href="#biome-segments"
-              className="text-[#E9E9D7] font-medium transition-colors duration-150"
+              className="text-[#E9E9D7] hover:text-[#EA8C42] font-medium transition-colors duration-150"
             >
               Ecosystems
             </a>
@@ -114,10 +108,10 @@ export default function LandingPage() {
 
           <Link
             href="/dashboard"
-            className="h-9 inline-flex items-center gap-2 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#e18238] active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform] duration-150"
+            className="h-9 inline-flex items-center gap-2 px-4 rounded-lg bg-[#EA8C42] hover:bg-[#F49D56] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(234,140,66,0.55)] hover:ring-2 hover:ring-[#E9E9D7]/25 active:translate-y-0 active:scale-[0.98] text-[#161513] font-medium text-sm transition-[background-color,transform,box-shadow] duration-150 ease-out"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#161513]" />
-            Launch console
+            <span>Launch console</span>
           </Link>
         </div>
       </header>
@@ -179,24 +173,17 @@ export default function LandingPage() {
         className="min-h-[100dvh] w-full bg-[#E9E9D7] text-[#161513] py-24 px-6 lg:px-8 flex items-center"
       >
         <div className="max-w-7xl w-full mx-auto space-y-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-3xl">
-              <div className="font-mono-telemetry text-xs tracking-wide text-[#6C6139]">
-                01 / Ecological segmentation
-              </div>
-              <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
-                Tropical biome segments and species telemetry
-              </h2>
-              <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
-                K-Means centroid assignments across four flagship rainforest indicator species,
-                comparing regional density against habitat fragmentation.
-              </p>
+          <div className="space-y-3 max-w-3xl">
+            <div className="font-mono-telemetry text-xs tracking-wide text-[#6C6139]">
+              01 / Ecological segmentation
             </div>
-            <div className="shrink-0 self-start lg:self-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-[#161513]/[0.06] border border-[#161513]/10 font-mono-telemetry text-xs text-[#161513]">
-              <span>Silhouette {latestRun ? latestRun.silhouette.toFixed(3) : "0.384"}</span>
-              <span className="text-[#6C6139]">·</span>
-              <span>k={latestRun ? latestRun.k : 5}</span>
-            </div>
+            <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
+              Tropical biome segments and species telemetry
+            </h2>
+            <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
+              K-Means centroid assignments across four flagship rainforest indicator species,
+              comparing regional density against habitat fragmentation.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
