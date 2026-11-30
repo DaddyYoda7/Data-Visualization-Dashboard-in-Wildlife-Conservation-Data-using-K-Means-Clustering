@@ -29,7 +29,4 @@ services:
       - key: NODE_VERSION
         value: "22.19.0"
       - key: BACKEND_INTERNAL_URL
-        fromService:
-          type: web
-          name: biocluster-api
-          property: host
+        value: https://biocluster-api.onrender.com

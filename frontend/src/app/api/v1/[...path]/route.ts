@@ -5,13 +5,18 @@ export const dynamic = "force-dynamic";
 
 function resolveBackendBase(): string {
   const raw = (process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000").trim();
-  const withScheme =
-    raw.startsWith("http://") || raw.startsWith("https://")
-      ? raw
-      : raw.includes("localhost") || raw.includes("127.0.0.1") || !raw.includes(".")
-        ? `http://${raw}`
-        : `https://${raw}`;
-  const clean = withScheme.replace(/\/+$/, "");
+  let normalized: string;
+  if (raw.startsWith("http://") || raw.startsWith("https://")) {
+    normalized = raw;
+  } else if (raw.includes("localhost") || raw.includes("127.0.0.1")) {
+    normalized = `http://${raw}`;
+  } else {
+    const hostOnly = raw.split(":")[0];
+    normalized = hostOnly.includes(".")
+      ? `https://${hostOnly}`
+      : `https://${hostOnly}.onrender.com`;
+  }
+  const clean = normalized.replace(/\/+$/, "");
   return clean.endsWith("/api/v1") ? clean : `${clean}/api/v1`;
 }
 
@@ -32,24 +37,32 @@ async function proxyRequest(
   const hasBody = req.method !== "GET" && req.method !== "HEAD";
   const body = hasBody ? await req.arrayBuffer() : undefined;
 
-  const upstream = await fetch(targetUrl.toString(), {
-    method: req.method,
-    headers: forwardHeaders,
-    body,
-    cache: "no-store",
-  });
+  try {
+    const upstream = await fetch(targetUrl.toString(), {
+      method: req.method,
+      headers: forwardHeaders,
+      body,
+      cache: "no-store",
+    });
 
-  const respHeaders = new Headers();
-  for (const key of ["content-type", "content-disposition", "x-process-time-ms", "cache-control"]) {
-    const val = upstream.headers.get(key);
-    if (val) respHeaders.set(key, val);
+    const respHeaders = new Headers();
+    for (const key of ["content-type", "content-disposition", "x-process-time-ms", "cache-control"]) {
+      const val = upstream.headers.get(key);
+      if (val) respHeaders.set(key, val);
+    }
+
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers: respHeaders,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Upstream proxy error";
+    return Response.json(
+      { detail: `Proxy failed reaching ${targetUrl.origin}: ${msg}` },
+      { status: 502 }
+    );
   }
-
-  return new Response(upstream.body, {
-    status: upstream.status,
-    statusText: upstream.statusText,
-    headers: respHeaders,
-  });
 }
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
