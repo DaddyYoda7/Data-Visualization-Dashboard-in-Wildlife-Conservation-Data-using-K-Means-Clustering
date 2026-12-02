@@ -337,7 +337,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-5 px-6 lg:px-8 text-xs text-[#8A847A]">
+      <footer className="bg-[#12110F] border-t border-[#E9E9D7]/[0.08] py-3 px-6 lg:px-8 text-xs leading-4 text-[#8A847A]">
         <ScrollReveal delayMs={40}>
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <span>
