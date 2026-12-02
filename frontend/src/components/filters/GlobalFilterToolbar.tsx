@@ -87,7 +87,7 @@ export function GlobalFilterToolbar({
           <button
             type="button"
             onClick={onToggleFuzz}
-            className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs border transition-colors duration-150 ${
+            className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs border active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
               fuzzCoords
                 ? "bg-[#262421] border-[#A3BD7A]/50 text-[#E9E9D7]"
                 : "bg-[#1C1A18] border-[#E9E9D7]/[0.08] text-[#B5B2A6] hover:text-[#E9E9D7]"
@@ -183,7 +183,7 @@ export function GlobalFilterToolbar({
         <button
           type="button"
           onClick={onResetFilters}
-          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#1C1A18] hover:bg-[#262421] border border-[#E9E9D7]/[0.08] text-xs text-[#B5B2A6] hover:text-[#E9E9D7] transition-colors duration-150"
+          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg bg-[#1C1A18] hover:bg-[#262421] border border-[#E9E9D7]/[0.08] text-xs text-[#B5B2A6] hover:text-[#E9E9D7] active:scale-[0.98] transition-[background-color,color,transform] duration-150"
         >
           <RotateCcw className="w-3.5 h-3.5 text-[#8A847A]" strokeWidth={1.5} />
           <span>Reset</span>

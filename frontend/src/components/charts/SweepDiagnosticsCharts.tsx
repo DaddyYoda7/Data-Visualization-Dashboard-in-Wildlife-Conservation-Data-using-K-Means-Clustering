@@ -1,7 +1,13 @@
 "use client";
 
 import type { EChartsOption } from "echarts";
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap-setup";
 import type { SweepStepEvent } from "@/lib/types";
 import { EChartBox } from "./EChartBox";
 
@@ -18,6 +24,28 @@ export function SweepDiagnosticsCharts({
   selectedK,
   onSelectK,
 }: SweepDiagnosticsChartsProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    ensureGsapRegistered();
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-sweep-card]", {
+        y: 18,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   const kLabels = useMemo(() => steps.map((s) => `k=${s.k}`), [steps]);
 
   const elbowOption = useMemo<EChartsOption>(
@@ -136,8 +164,8 @@ export function SweepDiagnosticsCharts({
   );
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-      <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4">
+    <div ref={containerRef} className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div data-sweep-card className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4">
         <div className="flex items-center justify-between mb-2">
           <div>
             <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">
@@ -164,7 +192,7 @@ export function SweepDiagnosticsCharts({
         />
       </div>
 
-      <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4">
+      <div data-sweep-card className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-4">
         <div className="flex items-center justify-between mb-2">
           <div>
             <h3 className="font-headline font-medium text-sm text-[#E9E9D7]">

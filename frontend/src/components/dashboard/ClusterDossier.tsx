@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { Download, FileText, Filter, SlidersHorizontal, Trees } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { generateClusterBrief } from "@/lib/api-client";
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap-setup";
 import { getClusterColor } from "@/lib/palette";
 import type { ClusterProfile, ObservationRow } from "@/lib/types";
 
@@ -27,10 +34,45 @@ export function ClusterDossier({
   const [isGenerating, setIsGenerating] = useState(false);
   const [briefError, setBriefError] = useState<string | null>(null);
 
+  const inspectedRef = useRef<HTMLDivElement | null>(null);
+  const briefRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     setBriefText(null);
     setBriefError(null);
   }, [runId, profile?.cluster_id]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!inspectedRow || !inspectedRef.current) return;
+    ensureGsapRegistered();
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(inspectedRef.current, {
+        y: 8,
+        opacity: 0,
+        duration: 0.3,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, inspectedRef);
+    return () => ctx.revert();
+  }, [inspectedRow?.record_id]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!briefText || !briefRef.current) return;
+    ensureGsapRegistered();
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(briefRef.current, {
+        y: 10,
+        opacity: 0,
+        duration: 0.4,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, briefRef);
+    return () => ctx.revert();
+  }, [briefText]);
 
   if (!profile) return null;
   const accent = getClusterColor(profile.cluster_id);
@@ -87,31 +129,44 @@ export function ClusterDossier({
           <div className="rounded-lg bg-[#161513] p-3 border border-[#E9E9D7]/[0.06]">
             <div className="text-xs text-[#8A847A]">Cluster size</div>
             <div className="font-mono-telemetry text-lg font-medium text-[#E9E9D7] mt-0.5">
-              {profile.record_count.toLocaleString()}
+              <AnimatedNumber value={profile.record_count} duration={0.65} />
             </div>
           </div>
           <div className="rounded-lg bg-[#161513] p-3 border border-[#E9E9D7]/[0.06]">
             <div className="text-xs text-[#8A847A]">p95 cutoff dist</div>
             <div className="font-mono-telemetry text-lg font-medium text-[#EA8C42] mt-0.5">
-              {profile.p95_distance.toFixed(2)}
+              <AnimatedNumber value={profile.p95_distance} decimals={2} duration={0.65} />
             </div>
           </div>
           <div className="rounded-lg bg-[#161513] p-3 border border-[#E9E9D7]/[0.06]">
             <div className="text-xs text-[#8A847A]">Mean habitat</div>
             <div className="font-mono-telemetry text-base font-medium text-[#A3BD7A] mt-0.5">
-              {Number(profile.centroid_raw.habitat_quality_score ?? 0).toFixed(1)}/100
+              <AnimatedNumber
+                value={Number(profile.centroid_raw.habitat_quality_score ?? 0)}
+                decimals={1}
+                duration={0.65}
+              />
+              /100
             </div>
           </div>
           <div className="rounded-lg bg-[#161513] p-3 border border-[#E9E9D7]/[0.06]">
             <div className="text-xs text-[#8A847A]">Mean threat</div>
             <div className="font-mono-telemetry text-base font-medium text-[#E05A47] mt-0.5">
-              {Number(profile.centroid_raw.threat_level_score ?? 0).toFixed(2)}/10
+              <AnimatedNumber
+                value={Number(profile.centroid_raw.threat_level_score ?? 0)}
+                decimals={2}
+                duration={0.65}
+              />
+              /10
             </div>
           </div>
         </div>
 
         {inspectedRow ? (
-          <div className="rounded-lg bg-[#161513] border border-[#EA8C42]/40 p-3 space-y-1">
+          <div
+            ref={inspectedRef}
+            className="rounded-lg bg-[#161513] border border-[#EA8C42]/40 p-3 space-y-1"
+          >
             <div className="font-mono-telemetry text-xs text-[#EA8C42]">
               Inspected record · {inspectedRow.record_id}
             </div>
@@ -125,7 +180,11 @@ export function ClusterDossier({
         ) : null}
 
         {briefText ? (
-          <div className="rounded-lg bg-[#161513] border border-[#E9E9D7]/[0.1] p-3 space-y-1.5 max-h-56 overflow-y-auto">
+          <div
+            ref={briefRef}
+            data-lenis-prevent
+            className="rounded-lg bg-[#161513] border border-[#E9E9D7]/[0.1] p-3 space-y-1.5 max-h-56 overflow-y-auto"
+          >
             <div className="flex items-center justify-between text-[11px] font-mono-telemetry text-[#A3BD7A]">
               <span>Groq ecological brief</span>
               <span className="text-[#8A847A]">{briefModel}</span>

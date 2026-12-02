@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import { QueryProvider } from "@/components/QueryProvider";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="antialiased bg-[#10150A] text-[#E9E9D7]">
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </QueryProvider>
       </body>
     </html>
   );

@@ -187,7 +187,7 @@ export function AnomalyTable({
         </div>
       </div>
 
-      <div className="overflow-x-auto max-h-80">
+      <div data-lenis-prevent className="overflow-x-auto max-h-80">
         <table className="w-full text-left border-collapse">
           <thead className="bg-[#161513] sticky top-0 z-10 border-b border-[#E9E9D7]/[0.08]">
             {table.getHeaderGroups().map((hg) => (

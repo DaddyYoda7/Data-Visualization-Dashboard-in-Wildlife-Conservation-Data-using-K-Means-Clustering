@@ -9,7 +9,13 @@ import {
   LayoutDashboard,
   SlidersHorizontal,
 } from "lucide-react";
-import React from "react";
+import React, { useRef } from "react";
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap-setup";
 import { BioClusterLogo } from "./BioClusterLogo";
 
 interface AppShellProps {
@@ -28,13 +34,49 @@ const NAV_ITEMS = [
 
 export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellProps) {
   const pathname = usePathname();
+  const shellRef = useRef<HTMLDivElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const root = shellRef.current;
+    if (!root) return;
+    ensureGsapRegistered();
+    if (prefersReducedMotion()) return;
+    if (typeof window !== "undefined" && window.sessionStorage.getItem("biocluster_shell_seen")) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-shell-item]", {
+        x: -10,
+        opacity: 0,
+        duration: 0.38,
+        stagger: 0.04,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+      gsap.from("[data-shell-engine]", {
+        y: 10,
+        opacity: 0,
+        duration: 0.42,
+        delay: 0.14,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, root);
+
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem("biocluster_shell_seen", "1");
+    }
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#161513] text-[#E9E9D7]">
+    <div ref={shellRef} className="min-h-screen flex bg-[#161513] text-[#E9E9D7]">
       {/* Quiet 240px Sidebar */}
       <aside className="w-60 shrink-0 hidden md:flex flex-col justify-between bg-[#12110F] border-r border-[#E9E9D7]/[0.08] p-4">
         <div className="space-y-6">
-          <Link href="/" className="flex items-center gap-2.5 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA8C42] rounded-lg">
+          <Link data-shell-item href="/" className="flex items-center gap-2.5 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA8C42] rounded-lg">
             <BioClusterLogo className="h-7 w-7 shrink-0" />
             <span className="font-headline font-semibold text-[17px] tracking-tight text-[#E9E9D7]">
               BioCluster
@@ -42,7 +84,7 @@ export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellP
           </Link>
 
           <div>
-            <div className="px-2.5 mb-2 text-xs text-[#8A847A]">Workspace</div>
+            <div data-shell-item className="px-2.5 mb-2 text-xs text-[#8A847A]">Workspace</div>
             <nav className="space-y-1" aria-label="Primary sidebar navigation">
               {NAV_ITEMS.map((item) => {
                 const active = pathname === item.href;
@@ -50,6 +92,7 @@ export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellP
                 return (
                   <Link
                     key={item.href}
+                    data-shell-item
                     href={item.href}
                     className={`h-9 flex items-center justify-between px-2.5 rounded-lg text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA8C42] ${
                       active
@@ -78,7 +121,7 @@ export function AppShell({ children, activeK, queryMs, datasetCount }: AppShellP
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div data-shell-engine className="space-y-3">
           <div className="rounded-xl bg-[#1C1A18] border border-[#E9E9D7]/[0.08] p-3.5 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#8A847A]">Telemetry engine</span>

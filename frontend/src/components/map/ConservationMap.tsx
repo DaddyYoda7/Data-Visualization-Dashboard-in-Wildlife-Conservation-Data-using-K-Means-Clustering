@@ -3,6 +3,12 @@
 import maplibregl from "maplibre-gl";
 import { Compass, Layers, LocateFixed, Maximize2, Minus, Plus, ShieldAlert } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "@/lib/gsap-setup";
 import { getClusterColor } from "@/lib/palette";
 import type { ClusterProfile, GeoPoint } from "@/lib/types";
 
@@ -54,6 +60,25 @@ export function ConservationMap({
   const [layerMode, setLayerMode] = useState<LayerMode>("scatter");
   const [hovered, setHovered] = useState<GeoPoint | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!hovered || !tooltipRef.current) return;
+    ensureGsapRegistered();
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(tooltipRef.current, {
+        y: 8,
+        opacity: 0,
+        duration: 0.22,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, tooltipRef);
+
+    return () => ctx.revert();
+  }, [hovered?.record_id]);
 
   const geojson = useMemo(() => {
     const filtered =
@@ -244,7 +269,7 @@ export function ConservationMap({
         </div>
       </div>
 
-      <div className="relative h-[420px] w-full bg-[#12110F]">
+      <div data-lenis-prevent className="relative h-[420px] w-full bg-[#12110F]">
         <div ref={mapContainerRef} className="w-full h-full" />
 
         {/* Quiet Floating Map Interaction Toolbar */}
@@ -297,7 +322,10 @@ export function ConservationMap({
 
         {/* Encounter Telemetry Tooltip Card */}
         {hovered ? (
-          <div className="absolute right-3 bottom-3 z-10 w-72 rounded-xl bg-[#1C1A18]/95 backdrop-blur-md border border-[#E9E9D7]/[0.12] p-4 shadow-lg">
+          <div
+            ref={tooltipRef}
+            className="absolute right-3 bottom-3 z-10 w-72 rounded-xl bg-[#1C1A18]/95 backdrop-blur-md border border-[#E9E9D7]/[0.12] p-4 shadow-lg"
+          >
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-mono-telemetry text-xs text-[#EA8C42]">
