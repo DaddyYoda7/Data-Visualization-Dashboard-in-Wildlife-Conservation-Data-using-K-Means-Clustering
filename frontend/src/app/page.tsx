@@ -66,6 +66,30 @@ const BIOME_SHOWCASE = [
 ];
 
 const HERO_HEADLINE_WORDS = ["Map", "wildlife", "habitats", "by", "conservation", "risk"];
+const BIOME_HEADLINE_WORDS = [
+  "Tropical",
+  "biome",
+  "segments",
+  "and",
+  "species",
+  "telemetry",
+];
+
+function groupWordsByVisualLine(root: HTMLElement, selector: string): HTMLElement[][] {
+  const wordEls = Array.from(root.querySelectorAll<HTMLElement>(selector));
+  const buckets: HTMLElement[][] = [];
+  let currentTop: number | null = null;
+  for (const el of wordEls) {
+    const top = el.offsetTop;
+    if (currentTop === null || Math.abs(top - currentTop) > 6) {
+      buckets.push([el]);
+      currentTop = top;
+    } else {
+      buckets[buckets.length - 1].push(el);
+    }
+  }
+  return buckets;
+}
 
 export default function LandingPage() {
   const { data: datasets } = useQuery({
@@ -102,18 +126,7 @@ export default function LandingPage() {
       }
 
       // Group heading words dynamically by visual line top offset (line-by-line reveal)
-      const wordEls = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-word]"));
-      const lineBuckets: HTMLElement[][] = [];
-      let currentTop: number | null = null;
-      for (const wordEl of wordEls) {
-        const top = wordEl.offsetTop;
-        if (currentTop === null || Math.abs(top - currentTop) > 6) {
-          lineBuckets.push([wordEl]);
-          currentTop = top;
-        } else {
-          lineBuckets[lineBuckets.length - 1].push(wordEl);
-        }
-      }
+      const heroLines = groupWordsByVisualLine(root, "[data-hero-word]");
 
       const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
       heroTl.from("[data-hero-eyebrow]", {
@@ -123,8 +136,8 @@ export default function LandingPage() {
         clearProps: "transform,opacity",
       });
 
-      if (lineBuckets.length > 0) {
-        lineBuckets.forEach((lineWords, lineIdx) => {
+      if (heroLines.length > 0) {
+        heroLines.forEach((lineWords, lineIdx) => {
           heroTl.from(
             lineWords,
             {
@@ -189,29 +202,53 @@ export default function LandingPage() {
         });
       }
 
-      // Section 2: Biome Showcase scroll reveal & card stagger
+      // Section 2: Biome Showcase choreographed header & card reveal
       if (biomeSectionRef.current) {
-        gsap.from("[data-biome-header]", {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
+        const biomeLines = groupWordsByVisualLine(root, "[data-biome-word]");
+        const biomeHeaderTl = gsap.timeline({
+          defaults: { ease: "power3.out" },
           scrollTrigger: {
             trigger: biomeSectionRef.current,
-            start: "top 80%",
+            start: "top 78%",
             once: true,
           },
         });
 
-        gsap.from("[data-biome-card]", {
-          y: 28,
+        biomeHeaderTl.from("[data-biome-eyebrow]", {
+          y: 12,
           opacity: 0,
-          scale: 0.985,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: "power3.out",
-          clearProps: "transform,opacity,scale",
+          duration: 0.45,
+          clearProps: "transform,opacity",
+        });
+
+        if (biomeLines.length > 0) {
+          biomeLines.forEach((lineWords, idx) => {
+            biomeHeaderTl.from(
+              lineWords,
+              {
+                y: 20,
+                opacity: 0,
+                duration: 0.6,
+                clearProps: "transform,opacity",
+              },
+              idx === 0 ? "-=0.2" : "-=0.45"
+            );
+          });
+        }
+
+        biomeHeaderTl.from(
+          "[data-biome-sub]",
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.5,
+            clearProps: "transform,opacity",
+          },
+          "-=0.35"
+        );
+
+        const biomeCardsTl = gsap.timeline({
+          defaults: { ease: "power3.out" },
           scrollTrigger: {
             trigger: "[data-biome-grid]",
             start: "top 82%",
@@ -219,19 +256,76 @@ export default function LandingPage() {
           },
         });
 
-        gsap.from("[data-threat-bar]", {
-          scaleX: 0,
-          transformOrigin: "left center",
-          duration: 0.85,
-          stagger: 0.09,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: "[data-biome-grid]",
-            start: "top 82%",
-            once: true,
-          },
-        });
+        biomeCardsTl
+          .from("[data-biome-card]", {
+            y: 34,
+            opacity: 0,
+            scale: 0.975,
+            duration: 0.7,
+            stagger: 0.1,
+            clearProps: "transform,opacity,scale",
+          })
+          .from(
+            "[data-biome-img]",
+            {
+              scale: 1.09,
+              duration: 1.05,
+              stagger: 0.1,
+              ease: "power2.out",
+              clearProps: "transform,scale",
+            },
+            0
+          )
+          .from(
+            "[data-biome-badge]",
+            {
+              y: -8,
+              opacity: 0,
+              duration: 0.45,
+              stagger: 0.1,
+              clearProps: "transform,opacity",
+            },
+            0.22
+          )
+          .from(
+            "[data-biome-meta]",
+            {
+              y: 10,
+              opacity: 0,
+              duration: 0.45,
+              stagger: 0.08,
+              clearProps: "transform,opacity",
+            },
+            0.26
+          )
+          .from(
+            "[data-threat-bar]",
+            {
+              scaleX: 0,
+              transformOrigin: "left center",
+              duration: 0.85,
+              stagger: 0.1,
+              ease: "power2.out",
+              clearProps: "transform",
+            },
+            0.3
+          );
+
+        gsap.fromTo(
+          "[data-biome-parallax]",
+          { yPercent: -4, scale: 1.08 },
+          {
+            yPercent: 4,
+            scale: 1.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: biomeSectionRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.55,
+            },
+          }
+        );
       }
 
       // Section 3: Analytical Pipeline scroll reveal
@@ -417,13 +511,23 @@ export default function LandingPage() {
       >
         <div className="max-w-7xl w-full mx-auto space-y-12">
           <div data-biome-header className="space-y-3 max-w-3xl">
-            <div className="font-mono-telemetry text-xs text-[#6C6139]">
+            <div data-biome-eyebrow className="font-mono-telemetry text-xs text-[#6C6139]">
               01 / Ecological segmentation
             </div>
             <h2 className="font-headline font-semibold text-3xl sm:text-4xl text-[#161513] tracking-[-0.02em] leading-[1.15]">
-              Tropical biome segments and species telemetry
+              {BIOME_HEADLINE_WORDS.map((word, idx) => (
+                <React.Fragment key={`${word}-${idx}`}>
+                  <span data-biome-word className="inline-block will-change-transform">
+                    {word}
+                  </span>
+                  {idx < BIOME_HEADLINE_WORDS.length - 1 ? " " : null}
+                </React.Fragment>
+              ))}
             </h2>
-            <p className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl">
+            <p
+              data-biome-sub
+              className="text-base text-[#3F3B2E] leading-relaxed max-w-2xl"
+            >
               K-Means centroid assignments across four flagship rainforest indicator species,
               comparing regional density against habitat fragmentation
             </p>
@@ -435,34 +539,38 @@ export default function LandingPage() {
                 key={card.species}
                 data-biome-card
                 href="/dashboard"
-                className="group w-full bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/65 shadow-[0_6px_18px_rgba(22,21,19,0.1)] hover:shadow-[0_20px_40px_-12px_rgba(22,21,19,0.34)] hover:-translate-y-1 transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
+                className="group w-full bg-[#1C1A18] text-[#E9E9D7] rounded-xl overflow-hidden border border-[#161513]/15 hover:border-[#EA8C42]/70 shadow-[0_6px_18px_rgba(22,21,19,0.1)] hover:shadow-[0_24px_48px_-12px_rgba(22,21,19,0.38)] hover:-translate-y-1.5 transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
               >
                 <div className="relative h-56 w-full overflow-hidden">
-                  <img
-                    src={card.img}
-                    alt={card.species}
-                    className="w-full h-full object-cover"
-                  />
+                  <div data-biome-parallax className="w-full h-full will-change-transform">
+                    <img
+                      data-biome-img
+                      src={card.img}
+                      alt={card.species}
+                      className="w-full h-full object-cover transition-[transform,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    />
+                  </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18] via-transparent to-transparent" />
                   <span
-                    className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono-telemetry font-medium ${card.badgeStyle}`}
+                    data-biome-badge
+                    className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono-telemetry font-medium transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 ${card.badgeStyle}`}
                   >
                     {card.clusterTag}
                   </span>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                  <div>
+                  <div data-biome-meta>
                     <div className="font-mono-telemetry text-xs text-[#8A847A]">
                       {card.clusterLabel}
                     </div>
-                    <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1.5 leading-snug">
+                    <h3 className="font-headline font-semibold text-lg text-[#E9E9D7] mt-1.5 leading-snug group-hover:text-[#F49D56] transition-colors duration-200">
                       {card.species}
                     </h3>
                     <div className="text-xs text-[#B5B2A6] mt-1">{card.scientific}</div>
                   </div>
 
-                  <div className="space-y-2.5 pt-4 border-t border-[#E9E9D7]/[0.08]">
+                  <div data-biome-meta className="space-y-2.5 pt-4 border-t border-[#E9E9D7]/[0.08]">
                     <div className="flex items-baseline justify-between gap-3 text-xs">
                       <span className="text-[#8A847A] shrink-0">Biome</span>
                       <span className="text-[#E9E9D7] text-right leading-snug">
